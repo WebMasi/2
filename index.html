@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14243a">
+<meta name="description" content="MenúX: herramientas digitales para recibir pedidos, gestionar reservas y organizar la atención de tu negocio.">
+<title>MenúX | Inicio</title>
+<style>
+:root{
+  --ink:#172b46;--muted:#65758b;--paper:#f4f8fd;--cream:#ffffff;
+  --blue:#1769aa;--blue2:#2588d8;--navy:#102f52;--sky:#dceeff;
+  --ice:#eef6ff;--line:#d9e6f3;--white:#fff;
+  --shadow:0 18px 45px rgba(20,65,112,.09)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(67,125,180,.16)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:950;letter-spacing:-.045em;font-size:25px}
+.brand-logo{display:block;width:76px;height:58px;object-fit:contain;flex:0 0 auto}
+.navlinks{display:flex;gap:28px;color:#526a84;font-size:13px;font-weight:750}
+.navlinks a{position:relative;padding:8px 0}
+.navlinks a:after{content:"";position:absolute;left:0;bottom:1px;width:0;height:2px;background:var(--blue2);transition:.25s}
+.navlinks a:hover:after{width:100%}
+.hero{position:relative;overflow:hidden;padding:100px 0 105px;background:radial-gradient(ellipse at 86% 18%,rgba(117,190,244,.35),transparent 32%),linear-gradient(118deg,#102f52 0%,#145b98 52%,#2588d8 100%);color:#fff}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:510px;height:510px;right:-145px;top:-260px;border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 42px rgba(255,255,255,.045),0 0 0 88px rgba(255,255,255,.035),0 0 0 135px rgba(255,255,255,.025)}
+.hero:after{width:230px;height:230px;right:15%;bottom:-165px;background:rgba(177,220,255,.17);filter:blur(2px)}
+.hero-inner{position:relative;z-index:1;max-width:780px}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:10px;font-weight:900;color:#cde8ff}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);padding:9px 14px;border-radius:99px}
+.hero .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#9dd4ff;box-shadow:0 0 0 4px rgba(157,212,255,.16)}
+.hero h1{font-size:clamp(42px,6.6vw,76px);line-height:1.02;letter-spacing:-.06em;margin:25px 0 22px;max-width:760px}
+.hero h1 em{font-style:normal;color:#b9e0ff}
+.hero p{font-size:17px;color:#e0efff;max-width:650px;margin:0 0 32px}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:12px;font-weight:850;font-size:13px;transition:.22s;letter-spacing:.01em}
+.btn-light{background:#fff;color:#124b7c;box-shadow:0 9px 24px rgba(5,28,52,.18)}
+.btn-light:hover{background:#eaf5ff;transform:translateY(-3px);box-shadow:0 14px 26px rgba(5,28,52,.2)}
+.btn-demo{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.65);box-shadow:0 9px 24px rgba(5,28,52,.12)}
+.btn-demo:hover{background:#fff;color:#124b7c;transform:translateY(-3px);box-shadow:0 14px 26px rgba(5,28,52,.2)}
+section{padding:86px 0}
+.section-head{max-width:700px;margin-bottom:35px}
+.section-head .eyebrow{color:var(--blue);font-size:10px}
+.section-head h2{font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.045em;color:var(--navy);margin:12px 0}
+.section-head p{color:var(--muted);margin:0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{position:relative;overflow:hidden;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#1769aa,#8bcaff)}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 55px rgba(20,65,112,.13)}
+.card-top{display:flex;align-items:center;gap:15px;margin-bottom:17px}
+.icon{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#eaf5ff,#d7ebff);color:#1769aa;display:grid;place-items:center;font-size:24px;box-shadow:inset 0 0 0 1px rgba(48,123,185,.1)}
+.card h3{color:var(--navy);font-size:21px;margin:0;letter-spacing:-.02em}
+.card p{color:var(--muted);margin:8px 0 18px;font-size:14px}
+.features{padding:0;margin:0 0 23px;list-style:none;display:grid;gap:10px}
+.features li{display:flex;gap:10px;color:#435a73;font-size:13px}
+.features li:before{content:"✓";flex:0 0 19px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#e6f3ff;color:#1769aa;font-size:11px;font-weight:950}
+.card-link{display:inline-flex;color:#1769aa;font-size:13px;font-weight:900;border-bottom:2px solid #a9d7ff;padding-bottom:4px}
+.benefits{position:relative;background:#eaf4ff;overflow:hidden}
+.benefits:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-170px;top:-180px;background:rgba(115,183,239,.13)}
+.benefit-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.benefit{background:rgba(255,255,255,.86);border:1px solid #d7e8f8;border-radius:17px;padding:24px;transition:.2s}
+.benefit:hover{background:#fff;transform:translateY(-3px)}
+.benefit strong{display:block;color:#174f80;font-size:15px;margin-bottom:7px}
+.benefit p{margin:0;color:#657b91;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{position:relative;border-top:3px solid #b9dcf8;padding:18px 5px 0 0}
+.step-number{display:inline-flex;background:#eaf4ff;color:#1769aa;border-radius:99px;padding:5px 11px;font-size:10px;letter-spacing:.13em;font-weight:950}
+.step h3{font-size:18px;color:var(--navy);margin:12px 0 7px}
+.step p{font-size:13px;color:var(--muted);margin:0}
+.closing{padding:0 0 86px}
+.closing-box{position:relative;overflow:hidden;background:linear-gradient(115deg,#102f52,#1769aa 72%,#328fd4);color:white;border-radius:24px;padding:43px;display:flex;align-items:center;justify-content:space-between;gap:25px;box-shadow:0 20px 45px rgba(20,65,112,.16)}
+.closing-box:after{content:"";position:absolute;width:240px;height:240px;right:-70px;top:-130px;border:1px solid rgba(255,255,255,.2);border-radius:50%;box-shadow:0 0 0 30px rgba(255,255,255,.04),0 0 0 65px rgba(255,255,255,.03)}
+.closing-box>div{position:relative;z-index:1}
+.closing h2{margin:0 0 8px;font-size:clamp(23px,3vw,32px);letter-spacing:-.03em}
+.closing p{margin:0;color:#dceeff;font-size:14px}
+footer{border-top:1px solid #dce8f4;padding:25px 0;color:#71869c;font-size:12px;background:#fff}
+footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){
+ .navlinks{display:none}.hero{padding:76px 0 82px}.hero h1{font-size:clamp(41px,12vw,60px)}
+ .grid,.benefit-grid,.steps{grid-template-columns:1fr}.card{padding:25px}
+ .closing-box{align-items:flex-start;flex-direction:column;padding:30px}
+ .wrap{width:min(100% - 30px,1160px)}section{padding:62px 0}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#inicio"><img class="brand-logo" src="MenuX_logo.png" alt="Logo de MenúX"><span>MenúX</span></a><nav class="navlinks"><a href="#soluciones">Soluciones</a><a href="#beneficios">Beneficios</a><a href="#funcionamiento">Cómo funciona</a></nav></div></header>
+<main>
+<section class="hero" id="inicio"><div class="wrap hero-inner"><div class="eyebrow">Una experiencia digital con más sabor</div><h1>El sabor de tu negocio.<br><em>Ahora también digital.</em></h1><p>MenúX reúne herramientas para que tus clientes consulten el menú, realicen pedidos o soliciten reservas, mientras tu equipo organiza la atención y supervisa la operación.</p><div class="actions"><a class="btn btn-light" href="#soluciones">Conocer las herramientas</a><a class="btn btn-demo" href="1.html">Demostración</a></div></div></section>
+<section id="soluciones"><div class="wrap"><div class="section-head"><div class="eyebrow">Plataforma</div><h2>Tres espacios que trabajan en conjunto</h2><p>Una experiencia sencilla para los clientes y un espacio de control para el personal del negocio.</p></div>
+<div class="grid">
+<article class="card"><div class="card-top"><div class="icon">🛵</div><h3>Página para clientes</h3></div><p>Un espacio donde las personas pueden revisar la oferta del negocio y enviar sus solicitudes sin tener que realizar todo el proceso por llamada.</p><ul class="features"><li>Consulta del menú organizado por categorías.</li><li>Selección de productos y revisión del total del pedido.</li><li>Formulario de domicilio con datos de contacto y dirección.</li><li>Solicitud de reservas con fecha, hora y número de personas.</li><li>Envío de la información a WhatsApp para facilitar la atención.</li></ul><span class="card-link">Herramienta de atención al cliente</span></article>
+<article class="card"><div class="card-top"><div class="icon">📊</div><h3>Panel de administración</h3></div><p>Un espacio de trabajo para que el personal pueda consultar y gestionar la actividad que llega desde el menú digital.</p><ul class="features"><li>Visualización de pedidos y alertas de atención.</li><li>Seguimiento de domicilios y reservas.</li><li>Gestión de productos, precios, categorías y disponibilidad.</li><li>Registro del historial de cambios de productos.</li><li>Consulta de reportes de ventas y descarga de información en Excel.</li><li>Funciones de atención en mesa, como llamar al mesero y solicitar la cuenta.</li></ul><span class="card-link">Herramienta de gestión interna</span></article>
+<article class="card"><div class="card-top"><div class="icon">📋</div><h3>Menú</h3></div><p>Un espacio dedicado a presentar la oferta del negocio de forma clara y atractiva para que los clientes encuentren fácilmente lo que buscan.</p><ul class="features"><li>Productos organizados por categorías.</li><li>Fotografías, nombres y descripciones de cada producto.</li><li>Precios visibles y fáciles de consultar.</li><li>Información actualizada sobre la disponibilidad.</li><li>Diseño cómodo para consultar desde celulares.</li></ul><span class="card-link">Espacio de consulta del menú</span></article>
+</div></div></section>
+<section class="benefits" id="beneficios"><div class="wrap"><div class="section-head"><div class="eyebrow">Valor para el negocio</div><h2>¿Cómo puede ayudar a tu negocio?</h2><p>La plataforma busca centralizar tareas frecuentes y hacer más claro el proceso de atención, desde la solicitud del cliente hasta la gestión interna.</p></div><div class="benefit-grid">
+<div class="benefit"><strong>Más facilidad para tus clientes</strong><p>El menú digital permite consultar productos y enviar pedidos o solicitudes de reserva de forma clara.</p></div>
+<div class="benefit"><strong>Información más organizada</strong><p>Los pedidos, domicilios y reservas pueden consultarse desde el panel de administración.</p></div>
+<div class="benefit"><strong>Control del menú</strong><p>El equipo puede actualizar productos, precios, categorías y disponibilidad desde el área de gestión.</p></div>
+<div class="benefit"><strong>Seguimiento de la operación</strong><p>Las secciones de pedidos activos, domicilios y reservas ayudan a revisar las solicitudes recibidas.</p></div>
+<div class="benefit"><strong>Consulta de resultados</strong><p>Los reportes permiten revisar la información de ventas del mes y descargarla en Excel.</p></div>
+<div class="benefit"><strong>Atención más coordinada</strong><p>Las alertas y solicitudes de mesa facilitan que el personal identifique cuándo un cliente necesita atención.</p></div>
+</div></div></section>
+<section id="funcionamiento"><div class="wrap"><div class="section-head"><div class="eyebrow">Proceso de uso</div><h2>¿Cómo funciona?</h2><p>El flujo conecta la solicitud del cliente con el trabajo del equipo del establecimiento.</p></div><div class="steps">
+<div class="step"><div class="step-number">PASO 01</div><h3>El cliente ingresa</h3><p>Abre la página, consulta el menú y elige si desea realizar un pedido a domicilio o solicitar una reserva.</p></div>
+<div class="step"><div class="step-number">PASO 02</div><h3>Envía su solicitud</h3><p>Completa los datos requeridos. La información se registra en el flujo correspondiente y se facilita el contacto por WhatsApp.</p></div>
+<div class="step"><div class="step-number">PASO 03</div><h3>El negocio gestiona</h3><p>El personal revisa las solicitudes desde el panel, organiza la atención y consulta los reportes disponibles.</p></div>
+</div></div></section>
+<div class="closing"><div class="wrap"><div class="closing-box"><div><h2>Una forma más clara de gestionar tu atención.</h2><p>MenúX integra herramientas para facilitar la experiencia del cliente y apoyar la organización diaria del negocio.</p></div></div></div></div>
+</main>
+<footer><div class="wrap"><span>© MenúX</span><span>Herramientas digitales para la gestión y atención de negocios.</span></div></footer>
+</body>
+</html>
