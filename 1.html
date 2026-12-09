@@ -1,0 +1,3375 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="MenuX_logo.png">
+
+<title>MenúX | Demostración</title>
+
+<style>
+
+:root {
+
+--orange: #ea580c;
+
+--orange-dark: #c2410c;
+
+--cream: #fff7ed;
+
+--ink: #292524;
+
+--muted: #78716c;
+
+--line: #e7e5e4;
+
+--green: #15803d;
+
+}
+
+* { box-sizing: border-box; }
+
+body {
+
+margin: 0;
+
+background: #f5f5f4;
+
+color: var(--ink);
+
+font-family: Inter, system-ui, sans-serif;
+
+}
+
+button, input, select { font: inherit; }
+
+button {
+
+cursor: pointer;
+
+border: 0;
+
+border-radius: 10px;
+
+padding: 11px 15px;
+
+font-weight: 700;
+
+}
+
+nav {
+
+background: var(--orange);
+
+color: white;
+
+padding: 15px 20px;
+
+position: sticky;
+
+top: 0;
+
+z-index: 5;
+
+}
+
+.nav-inner {
+
+max-width: 1100px;
+
+margin: auto;
+
+display: flex;
+
+align-items: center;
+
+justify-content: space-between;
+
+gap: 12px;
+
+}
+
+.brand { font-weight: 900; font-size: 1.2rem; }
+
+.nav-actions {
+
+display: flex;
+
+align-items: center;
+
+gap: 10px;
+
+}
+
+.nav-actions button { background: #9a3412; color: white; }
+.nav-demo-link {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 14px; border-radius:10px; background:#1765a5;
+  color:#fff; text-decoration:none; font-weight:800; font-size:14px;
+  border:1px solid rgba(255,255,255,.18); white-space:nowrap;
+}
+.nav-demo-link:hover { background:#124b7d; }
+
+main {
+
+max-width: 1100px;
+
+margin: 28px auto;
+
+padding: 0 18px;
+
+}
+
+.panel {
+
+background: white;
+
+border: 1px solid var(--line);
+
+border-radius: 18px;
+
+padding: 25px;
+
+box-shadow: 0 8px 28px #2925240a;
+
+}
+
+.center { text-align: center; }
+
+.muted { color: var(--muted); }
+
+.eyebrow {
+
+text-transform: uppercase;
+
+letter-spacing: 1.4px;
+
+font-size: .72rem;
+
+font-weight: 800;
+
+color: #a8a29e;
+
+}
+
+h1 { font-size: clamp(1.6rem,4vw,2.2rem); margin: 8px 0; }
+
+h2 { font-size: 1.35rem; margin: 0 0 15px; }
+
+h3 { margin: 0 0 8px; }
+
+.qr-icon { font-size: 3.3rem; margin: 5px; }
+
+.grid-tables {
+
+display: grid;
+
+grid-template-columns: repeat(5,1fr);
+
+gap: 10px;
+
+margin-top: 20px;
+
+}
+
+.table-btn {
+
+background: var(--cream);
+
+color: var(--orange-dark);
+
+border: 1px solid #fed7aa;
+
+padding: 16px 5px;
+
+}
+
+.hidden { display: none !important; }
+
+.top-banner {
+
+display: flex;
+
+align-items: center;
+
+justify-content: space-between;
+
+gap: 15px;
+
+flex-wrap: wrap;
+
+border-left: 5px solid var(--orange);
+
+margin-bottom: 25px;
+
+}
+
+.banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.primary { background: var(--orange); color: white; }
+
+.secondary { background: #e7e5e4; color: #44403c; }
+
+.warning { background: #eab308; color: #422006; }
+
+.success { background: var(--green); color: white; }
+
+.dark { background: #44403c; color: white; }
+
+.section-title { margin: 22px 0 12px; font-size: 1.15rem; }
+
+.menu-category { margin-bottom: 14px; }
+
+.category-toggle {
+
+width: 100%;
+
+display: flex;
+
+align-items: center;
+
+justify-content: space-between;
+
+gap: 12px;
+
+padding: 17px 19px;
+
+background: var(--cream);
+
+color: var(--orange-dark);
+
+border: 1px solid #fed7aa;
+
+border-radius: 13px;
+
+text-align: left;
+
+font-size: 1.08rem;
+
+}
+
+.category-toggle:hover,
+
+.category-toggle.active {
+
+background: #ffedd5;
+
+}
+
+.category-arrow {
+
+font-size: 1.35rem;
+
+font-weight: 900;
+
+}
+
+.category-products {
+
+padding-top: 14px;
+
+}
+
+.category-products.hidden {
+
+display: none;
+
+}
+
+.products {
+
+display: grid;
+
+grid-template-columns: repeat(2,minmax(0,1fr));
+
+gap: 14px;
+
+}
+
+.product {
+
+background: white;
+
+border: 1px solid var(--line);
+
+border-radius: 15px;
+
+padding: 16px;
+
+display: flex;
+
+gap: 13px;
+
+align-items: flex-start;
+
+}
+
+.food-icon {
+
+width: 162px;
+
+height: 162px;
+
+border-radius: 13px;
+
+background: var(--cream);
+
+display: grid;
+
+place-items: center;
+
+font-size: 2rem;
+
+flex-shrink: 0;
+
+overflow: hidden;
+
+}
+
+.food-icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+.food-icon:has(img) { border: 1px dashed #d6c7b5; }
+
+.product-info { flex: 1; min-width: 0; }
+
+.price {
+
+font-weight: 900;
+
+color: var(--orange-dark);
+
+margin-top: 5px;
+
+}
+
+.product-description {
+
+color: var(--muted);
+
+font-size: .85rem;
+
+line-height: 1.4;
+
+margin-top: 7px;
+
+}
+
+.product button {
+
+background: var(--orange);
+
+color: white;
+
+padding: 9px 12px;
+
+}
+
+.quantity-control {
+
+display: flex;
+
+align-items: center;
+
+gap: 12px;
+
+margin: 14px 0;
+
+}
+
+.quantity-control button {
+
+background: #ffedd5;
+
+color: #9a3412;
+
+width: 38px;
+
+height: 38px;
+
+padding: 0;
+
+font-size: 1.2rem;
+
+}
+
+.quantity-control input {
+
+width: 65px;
+
+text-align: center;
+
+padding: 9px;
+
+border: 1px solid var(--line);
+
+border-radius: 9px;
+
+}
+
+.cartbar {
+
+position: fixed;
+
+bottom: 0;
+
+left: 0;
+
+right: 0;
+
+background: white;
+
+border-top: 1px solid var(--line);
+
+box-shadow: 0 -5px 20px #0001;
+
+padding: 12px 18px;
+
+z-index: 4;
+
+}
+
+.cart-inner {
+
+max-width: 1060px;
+
+margin: auto;
+
+display: flex;
+
+align-items: center;
+
+justify-content: space-between;
+
+gap: 12px;
+
+}
+
+.total { font-size: 1.4rem; font-weight: 900; }
+
+.modal {
+
+position: fixed;
+
+inset: 0;
+
+background: #0008;
+
+z-index: 10;
+
+display: grid;
+
+place-items: center;
+
+padding: 16px;
+
+}
+
+.modal-card {
+
+background: white;
+
+border-radius: 18px;
+
+padding: 22px;
+
+width: min(100%,490px);
+
+max-height: 90vh;
+
+overflow: auto;
+
+box-shadow: 0 20px 60px #0003;
+
+}
+
+.modal-head {
+
+display: flex;
+
+justify-content: space-between;
+
+gap: 10px;
+
+align-items: center;
+
+border-bottom: 1px solid var(--line);
+
+padding-bottom: 12px;
+
+margin-bottom: 15px;
+
+}
+
+.x { background: transparent; font-size: 1.5rem; padding: 0 8px; }
+
+.field {
+
+display: block;
+
+width: 100%;
+
+padding: 11px;
+
+border: 1px solid #d6d3d1;
+
+border-radius: 9px;
+
+margin: 7px 0 14px;
+
+}
+
+.check {
+
+display: flex;
+
+gap: 9px;
+
+align-items: center;
+
+margin: 9px 0;
+
+}
+
+.modal-actions {
+
+display: flex;
+
+justify-content: flex-end;
+
+gap: 8px;
+
+margin-top: 18px;
+
+}
+
+.cart-line {
+
+display: flex;
+
+justify-content: space-between;
+
+gap: 12px;
+
+padding: 12px 0;
+
+border-bottom: 1px solid var(--line);
+
+}
+
+.small-btn {
+
+padding: 5px 9px;
+
+background: #fee2e2;
+
+color: #991b1b;
+
+margin-left: 6px;
+
+}
+
+.kitchen-head {
+
+display: flex;
+
+justify-content: space-between;
+
+gap: 12px;
+
+align-items: center;
+
+flex-wrap: wrap;
+
+margin-bottom: 22px;
+
+}
+
+.kitchen-tabs {
+
+display: flex;
+
+gap: 8px;
+
+flex-wrap: wrap;
+
+margin-bottom: 22px;
+
+}
+
+.kitchen-tabs button { background: #e7e5e4; color: #44403c; }
+
+.kitchen-tabs button.active { background: var(--orange); color: white; }
+
+
+.product-admin-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;flex-direction:column;gap:10px}
+.product-admin-card img{width:100%;height:150px;object-fit:cover;border-radius:10px;background:#f5f5f4}
+.product-admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.product-admin-actions button{flex:1;min-width:110px}
+.stock-out{color:#b91c1c;font-weight:700}
+.history-row{padding:12px 0;border-bottom:1px solid var(--line)}
+.history-row:last-child{border-bottom:0}
+
+.orders {
+
+display: grid;
+
+grid-template-columns: repeat(3,minmax(0,1fr));
+
+gap: 15px;
+
+}
+
+.order, .account-card {
+
+background: white;
+
+border: 1px solid var(--line);
+
+border-radius: 15px;
+
+padding: 17px;
+
+}
+
+.order-top {
+
+display: flex;
+
+justify-content: space-between;
+
+gap: 8px;
+
+border-bottom: 1px solid var(--line);
+
+padding-bottom: 10px;
+
+margin-bottom: 10px;
+
+}
+
+.tag {
+
+background: #ffedd5;
+
+color: #9a3412;
+
+border-radius: 30px;
+
+padding: 4px 9px;
+
+font-size: .75rem;
+
+font-weight: 800;
+
+}
+
+.order li, .account-card li { margin: 7px 0; }
+
+.alert {
+
+background: #fef3c7;
+
+border: 1px solid #fcd34d;
+
+padding: 12px;
+
+border-radius: 10px;
+
+margin: 8px 0;
+
+display: flex;
+
+justify-content: space-between;
+
+gap: 8px;
+
+align-items: center;
+
+}
+
+.notice {
+
+background: #fff7ed;
+
+border: 1px solid #fed7aa;
+
+padding: 12px;
+
+border-radius: 10px;
+
+color: #9a3412;
+
+font-size: .9rem;
+
+margin-top: 12px;
+
+}
+
+.client-orders { display: grid; gap: 10px; }
+
+.client-order {
+
+background: white;
+
+border: 1px solid var(--line);
+
+border-radius: 13px;
+
+padding: 14px;
+
+}
+
+.bill-actions {
+
+display: flex;
+
+gap: 10px;
+
+flex-wrap: wrap;
+
+margin-top: 14px;
+
+}
+
+.account-grid {
+
+display: grid;
+
+grid-template-columns: repeat(2,minmax(0,1fr));
+
+gap: 15px;
+
+}
+
+.account-total {
+
+font-size: 1.25rem;
+
+font-weight: 900;
+
+color: var(--orange-dark);
+
+margin: 12px 0;
+
+}
+
+.account-paid {
+
+color: var(--green);
+
+font-weight: 800;
+
+}
+
+footer {
+
+text-align: center;
+
+color: #a8a29e;
+
+padding: 35px 15px 110px;
+
+font-size: .85rem;
+
+}
+
+@media(max-width:700px) {
+
+.grid-tables { grid-template-columns: repeat(3,1fr); }
+
+.products, .orders, .account-grid { grid-template-columns: 1fr; }
+
+.panel { padding: 20px; }
+
+.cart-inner .total { font-size: 1.15rem; }
+
+.cart-inner button { padding: 10px; }
+
+.product { flex-wrap: wrap; }
+
+.product button { width: 100%; }
+
+}
+
+:root {
+
+--orange: #f05a28;
+
+--orange-dark: #b93816;
+
+--cream: #fff2e5;
+
+--ink: #241b18;
+
+--muted: #76645d;
+
+--line: #f0d9ca;
+
+--green: #16834a;
+
+}
+
+body {
+
+background:
+
+radial-gradient(ellipse at 8% 4%, rgba(255,190,125,.22), transparent 32%),
+
+linear-gradient(180deg, #fff8f1 0%, #f7eee7 48%, #fffaf6 100%);
+
+color: var(--ink);
+
+font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+}
+
+nav {
+
+background: linear-gradient(110deg, #281b17 0%, #4a2418 48%, #a83d1b 100%);
+
+padding: 17px 22px;
+
+box-shadow: 0 8px 24px rgba(63,30,18,.2);
+
+border-bottom: 3px solid #ff9a52;
+
+}
+
+.brand {
+
+font-size: 1.28rem;
+
+letter-spacing: .8px;
+
+text-shadow: 0 2px 10px rgba(0,0,0,.2);
+
+}
+
+.nav-actions button {
+
+background: rgba(255,255,255,.14);
+
+border: 1px solid rgba(255,255,255,.28);
+
+backdrop-filter: blur(8px);
+
+transition: .2s ease;
+
+}
+
+main { margin-top: 32px; }
+
+.panel {
+
+background: rgba(255,255,255,.92);
+
+border: 1px solid rgba(230,190,165,.65);
+
+border-radius: 23px;
+
+box-shadow: 0 14px 38px rgba(85,45,25,.08);
+
+}
+
+\#view-qr {
+
+position: relative;
+
+overflow: hidden;
+
+background: linear-gradient(145deg, #fff 0%, #fff8f1 65%, #ffe7d4 100%);
+
+}
+
+\#view-qr::before {
+
+content: "";
+
+position: absolute;
+
+width: 230px;
+
+height: 230px;
+
+border-radius: 50%;
+
+right: -90px;
+
+top: -110px;
+
+background: rgba(240,90,40,.08);
+
+}
+
+.qr-icon {
+
+display: inline-grid;
+
+place-items: center;
+
+width: 88px;
+
+height: 88px;
+
+border-radius: 26px;
+
+color: white;
+
+background: linear-gradient(145deg, #ff9b51, #e84b22);
+
+box-shadow: 0 10px 22px rgba(232,75,34,.25);
+
+}
+
+.eyebrow { color: #b75b36; }
+
+.table-btn {
+
+background: white;
+
+color: #9f3b1b;
+
+border: 1px solid #f3c7a9;
+
+border-radius: 13px;
+
+box-shadow: 0 4px 12px rgba(90,45,20,.05);
+
+transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+
+}
+
+.table-btn:hover {
+
+transform: translateY(-3px);
+
+background: #fff0e4;
+
+box-shadow: 0 9px 18px rgba(90,45,20,.1);
+
+}
+
+.top-banner {
+
+border: 1px solid #f0d5c2;
+
+border-left: 6px solid var(--orange);
+
+background: linear-gradient(115deg, #fff 0%, #fff8f2 100%);
+
+}
+
+button {
+
+border-radius: 12px;
+
+transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+
+}
+
+button:hover {
+
+filter: brightness(1.03);
+
+transform: translateY(-1px);
+
+}
+
+button:active { transform: translateY(0); }
+
+.primary, .product button {
+
+background: linear-gradient(135deg, #ff8746, #e84b22);
+
+color: white;
+
+box-shadow: 0 5px 13px rgba(232,75,34,.2);
+
+}
+
+.secondary { background: #f1e8e1; color: #49362d; }
+
+.warning { background: linear-gradient(135deg, #ffd56a, #f5ad2d); color: #59380b; }
+
+.success { background: linear-gradient(135deg, #20a35d, #117541); color: white; }
+
+.dark { background: #30231e; color: white; }
+
+.section-title {
+
+color: #38251d;
+
+font-weight: 850;
+
+letter-spacing: -.3px;
+
+}
+
+.category-toggle {
+
+background: linear-gradient(100deg, #fff1e5, #fffaf5);
+
+color: #9f3b1b;
+
+border: 1px solid #f1c9ad;
+
+border-radius: 16px;
+
+padding: 19px 21px;
+
+box-shadow: 0 5px 14px rgba(95,48,25,.045);
+
+font-weight: 850;
+
+transition: .2s ease;
+
+}
+
+.category-toggle:hover, .category-toggle.active {
+
+background: linear-gradient(100deg, #ffe3cf, #fff3e9);
+
+border-color: #ed9d70;
+
+box-shadow: 0 8px 18px rgba(95,48,25,.08);
+
+}
+
+.category-arrow {
+
+display: grid;
+
+place-items: center;
+
+width: 31px;
+
+height: 31px;
+
+border-radius: 10px;
+
+background: #ffe0cb;
+
+color: #a83d1b;
+
+}
+
+.products { gap: 17px; }
+
+.product {
+
+background: linear-gradient(145deg, #fff 0%, #fffaf6 100%);
+
+border: 1px solid #efdfd4;
+
+border-radius: 19px;
+
+padding: 15px;
+
+gap: 15px;
+
+box-shadow: 0 7px 20px rgba(78,43,27,.055);
+
+transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+
+}
+
+.product:hover {
+
+transform: translateY(-4px);
+
+border-color: #edb18f;
+
+box-shadow: 0 13px 25px rgba(78,43,27,.11);
+
+}
+
+.food-icon {
+
+width: 162px;
+
+height: 162px;
+
+border-radius: 15px;
+
+background: linear-gradient(145deg, #fff0e4, #f9dfcd);
+
+border: 1px dashed #e8b997;
+
+box-shadow: inset 0 1px 5px rgba(120,65,35,.05);
+
+}
+
+.food-icon img { border-radius: 14px; }
+
+.product-info h3 {
+
+color: #35231c;
+
+font-size: 1.03rem;
+
+line-height: 1.25;
+
+}
+
+.price {
+
+color: #d84920;
+
+font-size: 1.05rem;
+
+letter-spacing: -.2px;
+
+}
+
+.product-description {
+
+color: #78665d;
+
+line-height: 1.5;
+
+}
+
+.product button {
+
+align-self: flex-end;
+
+white-space: nowrap;
+
+}
+
+.cartbar {
+
+background: rgba(255,255,255,.96);
+
+border-top: 1px solid #eed8c9;
+
+box-shadow: 0 -8px 28px rgba(72,39,24,.12);
+
+backdrop-filter: blur(12px);
+
+}
+
+.total { color: #b83e1c; }
+
+.modal {
+
+background: rgba(38,24,18,.62);
+
+backdrop-filter: blur(5px);
+
+}
+
+.modal-card {
+
+border: 1px solid #f0d6c5;
+
+border-radius: 22px;
+
+box-shadow: 0 24px 70px rgba(35,20,14,.28);
+
+}
+
+.modal-head { border-color: #f1e2d8; }
+
+.field, .quantity-control input {
+
+border: 1px solid #e6cbbb;
+
+background: #fffaf6;
+
+outline: none;
+
+}
+
+.field:focus, .quantity-control input:focus {
+
+border-color: #ef8b5b;
+
+box-shadow: 0 0 0 3px rgba(240,90,40,.12);
+
+}
+
+.order, .account-card, .client-order {
+
+border: 1px solid #efdfd4;
+
+border-radius: 17px;
+
+box-shadow: 0 7px 20px rgba(78,43,27,.055);
+
+background: linear-gradient(145deg, #fff, #fffaf6);
+
+}
+
+.tag {
+
+background: #ffeadb;
+
+color: #a33c1b;
+
+}
+
+.notice {
+
+background: #fff5e7;
+
+border-color: #f5d29b;
+
+color: #8c4b17;
+
+}
+
+footer { color: #a58c7e; }
+
+@media(max-width:700px) {
+
+main { margin-top: 20px; }
+
+.product { gap: 12px; }
+
+.food-icon { width: 125px; height: 125px; }
+
+.product-info h3 { font-size: .98rem; }
+
+.product button { width: 100%; }
+
+}
+
+
+.legal-content { line-height: 1.6; color: var(--ink); }
+.legal-content h3 { margin: 18px 0 6px; color: var(--orange-dark); font-size: 1rem; }
+.legal-content p { margin: 8px 0; }
+#terms-modal, #privacy-modal { z-index: 30; }
+#terms-modal .modal-card, #privacy-modal .modal-card { max-height: 88vh; overflow-y: auto; }
+
+
+/* Identidad visual MenúX */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 900;
+  font-size: 1.12rem;
+  letter-spacing: 1px;
+}
+.brand img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 7px rgba(0,0,0,.2));
+}
+.qr-logo {
+  width: min(230px, 70%);
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.qr-logo img {
+  width: 100%;
+  height: auto;
+  max-height: 185px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgba(100,45,20,.13));
+}
+@media(max-width:700px) {
+  .brand { font-size: 1rem; gap: 8px; }
+  .brand img { width: 46px; height: 46px; }
+  .qr-logo { width: min(205px, 72%); }
+}
+
+
+/* --- Rediseño profesional + microinteracciones --- */
+:root{--orange:#e85b2a;--orange-dark:#a93618;--cream:#fff4eb;--ink:#241914;--muted:#806e64;--line:#eadbd1;--green:#16834a;--surface:#fffdfb}
+html{scroll-behavior:smooth}body{background:radial-gradient(circle at 90% 0%,rgba(232,91,42,.10),transparent 27rem),linear-gradient(180deg,#fffaf6 0%,#f6eee8 55%,#fffaf7 100%);letter-spacing:.005em}
+nav{background:linear-gradient(112deg,#211713 0%,#47271c 55%,#963d20 100%);border-bottom:1px solid rgba(255,255,255,.15);box-shadow:0 10px 30px rgba(45,24,15,.18)}
+.nav-inner{min-height:58px}.brand{gap:12px;letter-spacing:1.3px}.brand img{width:49px;height:49px;padding:3px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px}
+.nav-actions button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:12px}main{max-width:1160px;margin-top:34px}
+.panel{background:rgba(255,255,255,.94);border:1px solid rgba(232,211,198,.9);border-radius:22px;box-shadow:0 14px 38px rgba(61,34,21,.065)}
+#view-qr{padding:clamp(25px,5vw,52px);background:linear-gradient(145deg,#fff 0%,#fff9f4 62%,#ffeadc 100%)}#view-qr h1{color:#352219;letter-spacing:-.045em}#view-qr>p{font-size:1.03rem}.qr-logo img{max-height:205px}
+.eyebrow{color:#b14a27;letter-spacing:2px}h1,h2,h3{letter-spacing:-.025em}h2.section-title{font-size:1.3rem}
+.top-banner{border:1px solid #eed6c6;border-left:5px solid var(--orange);border-radius:18px;box-shadow:0 8px 22px rgba(61,34,21,.045)}
+button{border-radius:12px;font-weight:750;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease,background .2s ease}button:hover{transform:translateY(-2px);box-shadow:0 7px 17px rgba(60,31,17,.12)}button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(232,91,42,.28);outline-offset:2px}
+.primary,.product button{background:linear-gradient(135deg,#f47b45,#d94720);box-shadow:0 5px 14px rgba(217,71,32,.19)}.secondary{background:#f1e8e2;color:#49362d}.warning{background:linear-gradient(135deg,#ffdc83,#f4b638);color:#59380b}.success{background:linear-gradient(135deg,#22a663,#117543);color:#fff}.dark{background:linear-gradient(135deg,#453128,#241914);color:#fff}
+.table-btn{min-height:58px;border-radius:15px;background:#fff;border:1px solid #efd2c0;color:#87391e;box-shadow:0 5px 14px rgba(65,35,20,.055)}
+.category-toggle{border-radius:15px;border:1px solid #efd0bc;background:linear-gradient(100deg,#fff1e7,#fffaf6)}
+.product,.order,.account-card,.client-order,.product-admin-card{border:1px solid #eddfd6;border-radius:18px;box-shadow:0 7px 22px rgba(65,35,20,.055);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.product:hover,.order:hover,.account-card:hover,.product-admin-card:hover{transform:translateY(-4px);border-color:#e9b493;box-shadow:0 14px 30px rgba(65,35,20,.105)}
+.food-icon{border-radius:16px}.price,.account-total{color:#c74721}.cartbar{background:rgba(255,253,251,.94);backdrop-filter:blur(14px);border-top:1px solid #ead7ca}
+.modal{backdrop-filter:blur(7px)}.modal-card{border-radius:22px}.field,.quantity-control input{border-radius:11px;border:1px solid #e5d0c3;background:#fffdfa;padding:12px 13px}
+.kitchen-head{padding:23px 25px;border:1px solid #ead7ca;border-radius:20px;background:linear-gradient(115deg,#fff 0%,#fff3e9 100%);box-shadow:0 8px 24px rgba(65,35,20,.055)}
+.kitchen-tabs{gap:9px;padding:7px;border-radius:16px;background:rgba(239,226,216,.7)}.kitchen-tabs button{border-radius:11px;background:transparent;color:#674b3c;padding:10px 15px}.kitchen-tabs button.active{background:linear-gradient(135deg,#ef7540,#d94a23);color:white;box-shadow:0 5px 13px rgba(217,74,35,.2)}
+.product-admin-card{padding:16px;background:linear-gradient(145deg,#fff,#fffaf6)}.product-admin-card img{height:175px;border-radius:13px}.product-admin-card h3{margin:2px 0;color:#35251e}.product-admin-actions button{min-height:42px}
+.history-row{padding:15px 13px;border-bottom:1px solid #f0e5de}.history-row:nth-child(odd){background:#fffaf6;border-radius:10px}.notice,.alert{border-radius:13px}footer{padding-top:42px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes softPop{0%{opacity:0;transform:scale(.97)}100%{opacity:1;transform:scale(1)}}@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+main>section:not(.hidden),main>.panel:not(.hidden){animation:fadeUp .55s cubic-bezier(.2,.7,.2,1) both}#view-qr .qr-logo img{animation:logoFloat 4.5s ease-in-out infinite}
+.product,.order,.account-card,.client-order,.product-admin-card{animation:softPop .38s ease both}.category-products:not(.hidden){animation:fadeUp .28s ease both}.modal:not(.hidden) .modal-card{animation:softPop .24s ease both}
+@media(max-width:700px){main{margin-top:18px;padding:0 12px}.panel{border-radius:18px;padding:18px}nav{padding:11px 13px}.brand{font-size:.92rem;letter-spacing:.8px}.brand img{width:42px;height:42px}.nav-actions button{padding:9px 11px;font-size:.88rem}.kitchen-head{padding:18px}.kitchen-tabs{overflow-x:auto;flex-wrap:nowrap;padding:6px}.kitchen-tabs button{flex:0 0 auto;white-space:nowrap}.product-admin-card img{height:190px}.cartbar{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+
+/* Identidad visual profesional: azul marino, gris y blanco */
+:root{--orange:#26384f;--orange-dark:#172638;--cream:#f4f6f8;--ink:#202a36;--muted:#687586;--line:#dce2e8;--green:#287653}
+body{background:#f3f5f7;color:#202a36}
+nav{background:#172638;color:#fff;box-shadow:0 8px 24px rgba(20,35,52,.14)}
+.panel,.product-admin-card{background:#fff;border:1px solid #dce2e8;box-shadow:0 8px 26px rgba(24,39,56,.055)}
+#view-qr{background:linear-gradient(145deg,#fff 0%,#f5f7fa 100%)}
+#view-qr h1,h1,h2,h3{color:#202d3d}
+.eyebrow{color:#536b86}
+.top-banner{background:#f7f9fb;border-color:#dce2e8;border-left-color:#526b86;box-shadow:0 5px 18px rgba(24,39,56,.04)}
+button{border-radius:10px;box-shadow:none}
+.primary,.product button,.kitchen-tabs button.active{background:#26384f;color:#fff;box-shadow:0 4px 11px rgba(23,38,56,.15)}
+.primary:hover,.product button:hover,.kitchen-tabs button.active:hover{background:#172638}
+.secondary{background:#edf1f5;color:#34465b;border:1px solid #d9e0e8}
+.warning{background:#e9edf2;color:#34465b;border:1px solid #d4dce5}
+.success{background:#287653;color:#fff}
+.dark{background:#172638;color:#fff}
+.table-btn{background:#fff;border:1px solid #d6dee7;color:#34465b;box-shadow:0 3px 10px rgba(24,39,56,.04)}
+.category-toggle{background:#f4f6f8;border:1px solid #dce2e8;color:#34465b}
+.product,.order,.account-card,.client-order,.product-admin-card{border:1px solid #e0e5eb;box-shadow:0 5px 16px rgba(24,39,56,.045)}
+.product:hover,.order:hover,.account-card:hover,.product-admin-card:hover{border-color:#aebdce;box-shadow:0 10px 24px rgba(24,39,56,.08)}
+.price,.account-total{color:#26384f}
+.cartbar{background:rgba(255,255,255,.96);border-top:1px solid #dce2e8}
+.field,.quantity-control input{border:1px solid #d6dee7;background:#fff;color:#202a36}
+.field:focus,.quantity-control input:focus{border-color:#71869e;box-shadow:0 0 0 3px rgba(82,107,134,.13)}
+.kitchen-head{background:linear-gradient(115deg,#fff,#f3f6f9);border:1px solid #dce2e8;box-shadow:0 5px 18px rgba(24,39,56,.04)}
+.kitchen-tabs{background:#edf1f5}
+.kitchen-tabs button{color:#526174}
+.history-row{border-bottom-color:#e4e8ed}
+.history-row:nth-child(odd){background:#f7f9fb}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(82,107,134,.25)}
+</style>
+
+</head>
+
+<body>
+<div style="position:sticky;top:0;z-index:9999;background:#e8f3ff;color:#174f80;text-align:center;padding:7px 12px;font:700 12px system-ui;border-bottom:1px solid #c8e0f5">MODO DEMOSTRACIÓN · Datos locales de ejemplo · Clave del panel: 1234 <button onclick="if(confirm('¿Restablecer todos los datos de demostración?')){localStorage.removeItem('menux_demo_database_v1');location.reload()}" style="margin-left:10px;border:1px solid #8bbce5;border-radius:6px;background:#fff;color:#174f80;padding:3px 8px;font-weight:700;cursor:pointer">Restablecer demo</button></div>
+
+<nav>
+
+<div class="nav-inner">
+
+<div class="brand"><img src="MenuX_logo.png" alt="Logo de MenúX"><span>MenúX</span></div>
+
+<div class="nav-actions">
+
+<span id="table-badge" class="hidden"></span>
+
+<button id="admin-access-button" onclick="openPin()">🔒 Administración</button>
+<a id="orders-reservations-button" href="2.html" class="nav-demo-link">🛵 Pedidos y reservas</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<main>
+
+<section id="view-qr" class="panel center">
+
+<div class="qr-logo"><img src="MenuX_logo.png" alt="Logo de MenúX"></div>
+
+<div class="eyebrow">Menú digital</div>
+
+<h1>Bienvenido a MenúX</h1>
+
+<p class="muted">Escanea el código QR de tu mesa para comenzar a pedir.</p>
+
+<div style="border-top:1px solid var(--line);margin-top:22px;padding-top:20px">
+
+<div class="eyebrow">Modo demostración · selecciona una mesa</div>
+
+<div id="tables" class="grid-tables"></div>
+
+</div>
+
+</section>
+
+<section id="view-client" class="hidden">
+
+<div class="panel top-banner">
+
+<div>
+
+<div class="eyebrow">Tu ubicación</div>
+
+<h2>Estás en la <span id="table-title" style="color:var(--orange)">Mesa</span></h2>
+
+<span class="muted">Elige tus productos y envía tu pedido a cocina.</span>
+
+</div>
+
+<div class="banner-actions">
+
+<button class="warning" onclick="callWaiter()">🔔 Llamar mesero</button>
+
+<button class="secondary" onclick="requestBill()">🧾 Pedir la cuenta</button>
+
+</div>
+
+</div>
+
+<h2 class="section-title">🍽️ Nuestro menú</h2>
+
+<div id="menu-categories"></div>
+
+<section style="margin-top:30px">
+
+<h2 class="section-title">🧾 Mi pedido</h2>
+
+<p class="muted">Aquí puedes revisar los pedidos que ya enviaste a cocina.</p>
+
+<div id="client-orders" class="client-orders"></div>
+
+<div class="bill-actions">
+
+<button class="warning" onclick="requestBill()">Pedir la cuenta</button>
+
+<button class="secondary" onclick="openCart()">Ver carrito actual</button>
+
+</div>
+
+</section>
+
+</section>
+
+<section id="view-kitchen" class="hidden">
+
+<div class="kitchen-head">
+
+<div>
+
+<div class="eyebrow">Administración</div>
+
+<h1>🔥 Panel de cocina y servicio</h1>
+
+<span class="muted">Pedidos organizados por orden de llegada.</span>
+
+</div>
+
+<button class="dark" onclick="closeKitchen()">Cerrar sesión</button>
+
+</div>
+
+<div class="kitchen-tabs">
+
+<button id="tab-home" class="active" onclick="showKitchenHome()">📋 Pedidos y alertas</button>
+<button id="tab-deliveries" onclick="showDeliveryOrders()">🛵 Domicilios</button>
+<button id="tab-reservations" onclick="showReservations()">🍽️ Reservas</button>
+
+<button id="tab-accounts" onclick="showAccounts()">🧾 Cuentas</button>
+
+<button id="tab-sales" onclick="showSales()">📊 Ventas y Excel</button>
+<button id="tab-products" onclick="showProducts()">🍔 Productos</button>
+<button id="tab-history" onclick="showProductHistory()">🕘 Historial</button>
+
+</div>
+
+<div id="kitchen-main">
+
+<h2>Alertas de mesero</h2>
+
+<div id="alerts"></div>
+
+<h2 style="margin-top:25px">Solicitudes de cuenta</h2>
+
+<div id="bill-alerts"></div>
+
+<h2 style="margin-top:25px">Pedidos activos</h2>
+
+<div id="orders" class="orders"></div>
+
+<h2 style="margin-top:25px">🛵 Domicilios pendientes</h2>
+<p class="muted">Los nuevos pedidos a domicilio aparecen aquí. Confírmalos o cancélalos desde esta sección.</p>
+<div id="delivery-orders" class="orders"></div>
+
+<h2 style="margin-top:25px">🍽️ Reservas confirmadas para hoy</h2>
+<p class="muted">Aquí aparecen únicamente las reservas confirmadas para la fecha actual. Marca asistencia cuando lleguen.</p>
+<div id="home-confirmed-reservations" class="orders"></div>
+
+</div>
+
+<div id="deliveries-panel" class="hidden">
+  <h2>🛵 Historial de domicilios</h2>
+  <p class="muted">Aquí se guardan por separado los domicilios confirmados y cancelados del día. Se eliminan automáticamente al comenzar el siguiente día.</p>
+  <h3 style="margin-top:24px">✅ Confirmados de hoy</h3>
+  <div id="delivery-confirmed-orders" class="orders"></div>
+  <h3 style="margin-top:24px">❌ Cancelados de hoy</h3>
+  <div id="delivery-cancelled-orders" class="orders"></div>
+</div>
+
+<div id="reservations-panel" class="hidden">
+  <h2>🍽️ Reservas</h2>
+  <p class="muted">Aquí aparecen las solicitudes pendientes únicamente para la fecha de hoy (hora de Colombia). Las reservas confirmadas de hoy quedan guardadas en el desplegable.</p>
+  <h3 style="margin-top:20px">Solicitudes para hoy</h3>
+  <div id="reservation-pending-list" class="orders"></div>
+  <details style="margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff">
+    <summary style="cursor:pointer;font-weight:800">✅ Reservas confirmadas de hoy (<span id="reservation-confirmed-count">0</span>)</summary>
+    <div id="reservation-confirmed-list" class="orders" style="margin-top:15px"></div>
+  </details>
+  <details style="margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff">
+    <summary style="cursor:pointer;font-weight:800">🟢 Asistencias registradas hoy (<span id="reservation-attended-count">0</span>)</summary>
+    <div id="reservation-attended-list" class="orders" style="margin-top:15px"></div>
+  </details>
+</div>
+
+<div id="accounts-panel" class="hidden">
+
+<h2>🧾 Cuentas por mesa</h2>
+
+<p class="muted">Consulta los pedidos pendientes de pago y registra las mesas que ya pagaron.</p>
+
+<div id="table-accounts" class="account-grid"></div>
+
+</div>
+
+<div id="products-panel" class="hidden">
+  <h2>🍔 Gestión de productos</h2>
+  <p class="muted">Cambia precios, agrega productos, sube imágenes y marca los productos agotados. Los cambios se reflejan en el menú de los clientes.</p>
+  <div class="panel" style="margin:16px 0">
+    <h3 id="product-form-title">Añadir producto</h3>
+    <div class="form-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+      <label>Nombre<input id="manage-product-name" class="field" placeholder="Nombre del producto"></label>
+      <label>Categoría<select id="manage-product-category" class="field"><option>🍔 Hamburguesas</option><option>🍕 Pizzas</option><option>🌭 Perros calientes</option><option>🍟 Acompañamientos</option><option>🥤 Bebidas</option><option>⭐ Otros</option></select></label>
+      <label>Precio (COP)<input id="manage-product-price" class="field" type="number" min="0" step="500" placeholder="15000"></label>
+      <label>Descripción<input id="manage-product-description" class="field" placeholder="Descripción breve"></label>
+      <label>Imagen del producto<input id="manage-product-image" class="field" type="file" accept="image/*"></label>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="primary" onclick="saveManagedProduct()">💾 Guardar producto</button>
+      <button class="secondary hidden" id="cancel-product-edit" onclick="resetProductForm()">Cancelar edición</button>
+    </div>
+    <p class="muted" id="product-form-message" aria-live="polite"></p>
+  </div>
+  <div class="panel" style="margin:16px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <label for="managed-products-search" style="font-weight:700">🔎 Buscar producto</label>
+    <input id="managed-products-search" class="field" type="search" placeholder="Escribe el nombre o categoría..." oninput="renderManagedProducts()" style="flex:1;min-width:220px">
+    <button class="secondary" type="button" onclick="clearManagedProductsSearch()">Limpiar</button>
+  </div>
+  <div id="managed-products" class="orders"></div>
+</div>
+
+<div id="history-panel" class="hidden">
+  <h2>🕘 Historial de cambios</h2>
+  <p class="muted">Registro permanente de altas, cambios de precio, cambios de disponibilidad y modificaciones de productos. No se puede borrar desde la aplicación.</p>
+  <div id="product-history-list" class="panel"></div>
+</div>
+
+<div id="sales-panel" class="hidden">
+  <h2>📊 Reporte de ventas · Mes actual</h2>
+  <p class="muted">Los totales y pedidos de este reporte corresponden únicamente al mes actual y se reinician automáticamente el primer día de cada mes (hora de Colombia). Los pedidos anteriores se conservan en los archivos Excel e historial.</p>
+  <div id="sales-summary" class="account-grid"></div>
+  <div class="panel" style="margin-top:16px">
+    <p><b>Excel de ventas</b></p>
+    <p class="muted">El Excel incluye pedidos de mesa y domicilios confirmados, resumen por producto, detalle de pedidos e historial de cambios. Los domicilios pendientes o cancelados no se suman.</p>
+    <button class="primary" onclick="exportSalesExcel()">⬇️ Descargar Excel del mes actual</button>
+    <button class="secondary" onclick="refreshSalesReport()">↻ Actualizar reporte</button>
+    <div class="monthly-archive" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+      <button class="secondary" type="button" onclick="toggleMonthlyArchives()">🗂️ Meses anteriores</button>
+      <div id="monthly-archives" class="hidden" style="margin-top:12px"></div>
+      <p class="muted" style="margin:8px 0 0">El día 1 de cada mes se guarda automáticamente el Excel del mes anterior para consultarlo aquí.</p>
+    </div>
+  </div>
+  <div id="sales-products" class="panel" style="margin-top:16px"></div>
+</div>
+
+</section>
+
+</main>
+
+<div id="cartbar" class="cartbar hidden">
+
+<div class="cart-inner">
+
+<div>
+
+<div class="muted" style="font-size:.82rem">
+
+Tu pedido · <span id="cart-count">0</span> artículos
+
+</div>
+
+<div class="total" id="bar-total">$0</div>
+
+</div>
+
+<button class="primary" onclick="openCart()">Ver pedido →</button>
+
+</div>
+
+</div>
+
+<footer>
+  <div>MenúX · Menú digital y sistema de pedidos</div>
+  <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px">
+    <button class="secondary" type="button" onclick="showModal('terms-modal')">Términos y Condiciones</button>
+    <button class="secondary" type="button" onclick="showModal('privacy-modal')">Aviso de Privacidad</button>
+  </div>
+</footer>
+
+<div id="product-modal" class="modal hidden">
+
+<div class="modal-card">
+
+<div class="modal-head">
+
+<div>
+
+<h2 id="modal-name">Producto</h2>
+
+<b class="price" id="modal-price"></b>
+
+</div>
+
+<button class="x" onclick="hideModal('product-modal')">×</button>
+
+</div>
+
+<div id="extras"></div>
+
+<label><b>Cantidad</b></label>
+
+<div class="quantity-control">
+
+<button type="button" onclick="changeQuantity(-1)">−</button>
+
+<input id="product-quantity" type="number" min="1" max="99" value="1">
+
+<button type="button" onclick="changeQuantity(1)">+</button>
+
+</div>
+
+<label for="notes"><b>Notas para cocina</b></label>
+
+<input id="notes" class="field" placeholder="Ej. salsa aparte, sin hielo...">
+
+<div class="modal-actions">
+
+<button class="secondary" onclick="hideModal('product-modal')">Cancelar</button>
+
+<button class="primary" onclick="addToCart()">Agregar al pedido</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="cart-modal" class="modal hidden">
+
+<div class="modal-card">
+
+<div class="modal-head">
+
+<h2>Tu pedido · <span id="cart-table"></span></h2>
+
+<button class="x" onclick="hideModal('cart-modal')">×</button>
+
+</div>
+
+<div id="cart-lines"></div>
+
+<div class="cart-line" style="font-size:1.15rem;font-weight:900">
+
+<span>Total</span>
+
+<span id="modal-total"></span>
+
+</div>
+
+<div class="modal-actions">
+
+<button class="secondary" onclick="hideModal('cart-modal')">Seguir viendo</button>
+
+<button class="success" onclick="sendOrder()">Confirmar pedido</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="bill-modal" class="modal hidden">
+
+<div class="modal-card">
+
+<div class="modal-head">
+
+<h2>🧾 Pedir la cuenta</h2>
+
+<button class="x" onclick="hideModal('bill-modal')">×</button>
+
+</div>
+
+<p class="muted">Selecciona cómo deseas realizar el pago. El mesero se acercará a tu mesa.</p>
+
+<label for="bill-payment"><b>Método de pago</b></label>
+
+<select id="bill-payment" class="field">
+
+<option value="Efectivo">Efectivo</option>
+
+<option value="Tarjeta en datáfono">Tarjeta en datáfono</option>
+
+<option value="Transferencia / enlace de pago">Transferencia / enlace de pago</option>
+
+</select>
+
+<div class="notice">
+
+Esta versión es una demostración: no procesa pagos ni solicita datos de tarjetas. El pago real debe integrarse con una pasarela segura.
+
+</div>
+
+<div class="modal-actions">
+
+<button class="secondary" onclick="hideModal('bill-modal')">Cancelar</button>
+
+<button class="success" onclick="confirmBillRequest()">Confirmar solicitud</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="pin-modal" class="modal hidden">
+<div class="modal-card" style="max-width:390px;text-align:center">
+<div style="font-size:2.3rem">🛡️</div>
+<h2>Acceso de administrador</h2>
+<p class="muted">Acceso abierto para probar el panel. Esta es una clave pública de demostración, no una contraseña segura.</p>
+<div style="margin:12px auto 16px;padding:12px;border:1px dashed #7bb5e8;border-radius:12px;background:#eff7ff;color:#174f80"><span style="font-size:12px">CLAVE DE DEMOSTRACIÓN</span><br><strong style="font-size:28px;letter-spacing:8px">1234</strong></div>
+<label for="kitchen-password"><b>Clave de acceso</b></label>
+<input id="kitchen-password" type="password" inputmode="numeric" autocomplete="off" class="field" placeholder="Escribe 1234">
+<p id="pin-error" style="color:#b91c1c"></p>
+<div class="modal-actions">
+<button class="secondary" onclick="hideModal('pin-modal')">Cancelar</button>
+<button class="primary" onclick="loginKitchen()">Entrar</button>
+</div>
+</div>
+</div>
+
+<div id="terms-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+  <div class="modal-card" style="max-width:760px">
+    <div class="modal-head">
+      <h2 id="terms-title">Términos y Condiciones</h2>
+      <button class="x" type="button" aria-label="Cerrar" onclick="hideModal('terms-modal')">×</button>
+    </div>
+    <div class="legal-content">
+      <p><b>Última actualización:</b> 14 de noviembre de 2026.</p>
+      <p>Al ingresar y utilizar MenúX, el usuario acepta estas condiciones. Si no está de acuerdo, debe abstenerse de utilizar el sitio.</p>
+      <h3>1. Uso del sitio</h3>
+      <p>MenúX permite consultar un menú, personalizar productos, enviar pedidos y solicitar la cuenta de una mesa. El usuario se compromete a proporcionar información correcta, revisar su pedido antes de enviarlo y utilizar el servicio de manera lícita y respetuosa.</p>
+      <h3>2. Pedidos, precios y disponibilidad</h3>
+      <p>Los pedidos están sujetos a confirmación, disponibilidad de productos y validación por parte del establecimiento. Los precios, descripciones e imágenes pueden actualizarse. Si existe un error o un producto no está disponible, el establecimiento podrá contactar al cliente para aclararlo antes de preparar el pedido.</p>
+      <h3>3. Pagos</h3>
+      <p>La selección de un método de pago al solicitar la cuenta sirve para informar al personal. Esta versión del sitio es una herramienta de gestión de pedidos y <b>no procesa ni confirma pagos electrónicos</b>. El pago se realiza y verifica directamente con el establecimiento.</p>
+      <h3>4. Propiedad intelectual</h3>
+      <p>El diseño, estructura, textos originales, organización, elementos gráficos propios, nombre comercial y demás contenidos originales de MenúX son de exclusiva propiedad de <b>MANUEL ALESSANDRO SERRATO MILLARES</b>, o se utilizan bajo autorización, y están protegidos por las normas aplicables de propiedad intelectual. Queda prohibida su copia, reproducción, distribución, modificación o explotación comercial sin autorización previa y por escrito del titular.</p>
+      <p>Esta declaración no comprende marcas, librerías, servicios, fotografías, tipografías ni otros materiales de terceros que puedan estar incorporados o enlazados en el sitio; esos elementos pertenecen a sus respectivos titulares y se rigen por sus propias licencias o condiciones.</p>
+      <h3>5. Disponibilidad y responsabilidad</h3>
+      <p>El servicio puede interrumpirse por mantenimiento, fallas de conexión o causas ajenas al establecimiento. El usuario debe verificar que el pedido haya sido enviado correctamente; la visualización de un mensaje o pantalla no sustituye la confirmación del personal.</p>
+      <h3>6. Cambios y contacto</h3>
+      <p>Estos términos pueden actualizarse cuando sea necesario. Para consultas, solicitudes o autorizaciones de uso de contenido, contacta a <b>Websmasiu@gmail.com</b>.</p>
+    </div>
+    <div class="modal-actions"><button class="primary" onclick="hideModal('terms-modal')">Entendido</button></div>
+  </div>
+</div>
+
+<div id="privacy-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+  <div class="modal-card" style="max-width:760px">
+    <div class="modal-head">
+      <h2 id="privacy-title">Aviso de Privacidad</h2>
+      <button class="x" type="button" aria-label="Cerrar" onclick="hideModal('privacy-modal')">×</button>
+    </div>
+    <div class="legal-content">
+      <p><b>Responsable del tratamiento:</b> MANUEL ALESSANDRO SERRATO MiLLARES. <b>Contacto:</b> Websmasiu@gmail.com.</p>
+      <p>Este aviso explica qué información puede tratarse cuando utilizas MenúX.</p>
+      <h3>1. Información tratada</h3>
+      <p>Según las funciones utilizadas, el sistema puede registrar el número de mesa, productos solicitados, cantidades, personalizaciones, notas del pedido, hora, estado del pedido, solicitud de cuenta y método de pago elegido. Esta demostración utiliza datos ficticios. No ingreses información personal real ni datos de tarjetas.</p>
+      <h3>2. Finalidades</h3>
+      <p>La información se utiliza para recibir y preparar pedidos, identificar la mesa, calcular y presentar el total, atender solicitudes de cuenta, coordinar la atención del personal, mantener el funcionamiento del servicio y resolver inconvenientes relacionados con el pedido.</p>
+      <h3>3. Almacenamiento y terceros</h3>
+      <p>Esta demostración guarda los datos de ejemplo y los cambios en el almacenamiento local de este navegador. No se envían a un servidor ni se sincronizan con otros dispositivos. Si borras los datos del navegador, puedes perder los cambios.</p>
+      <h3>4. Conservación y seguridad</h3>
+      <p>Los datos de esta demostración permanecen en el almacenamiento local del navegador hasta que se borren los datos del sitio. No utilices información personal real en esta versión.</p>
+      <h3>5. Derechos y solicitudes</h3>
+      <p>Puedes solicitar información sobre tus datos, su actualización o corrección, y presentar consultas o reclamaciones a través de <b>Websmasiu@gmail.com</b>. El responsable atenderá las solicitudes conforme a la normativa aplicable de protección de datos personales. Si el tratamiento está sujeto a la legislación colombiana, se tendrán en cuenta, entre otras, las reglas de la Ley 1581 de 2012.</p>
+      <h3>6. Cambios a este aviso</h3>
+      <p>Este aviso puede modificarse para reflejar cambios en el servicio o en las obligaciones legales. La versión vigente estará disponible en esta página.</p>
+    </div>
+    <div class="modal-actions"><button class="primary" onclick="hideModal('privacy-modal')">Entendido</button></div>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+// Base de datos local de demostración. No realiza conexiones a Supabase.
+const DEMO_KEY = "menux_demo_database_v1";
+const DEMO_USER = {id:"demo-admin",email:"demo@menux.local"};
+const demoSeed = {
+ products: [
+  {id:1,name:"Hamburguesa clásica",category:"🍔 Hamburguesas",price:18000,description:"Carne, queso, vegetales frescos y salsa de la casa.",image_url:"",sold_out:false,extras:["Sin cebolla","Queso extra (+$3.000)"]},
+  {id:2,name:"Hamburguesa BBQ",category:"🍔 Hamburguesas",price:22000,description:"Carne a la parrilla con salsa BBQ y queso.",image_url:"",sold_out:false,extras:["Sin cebolla","Tocineta (+$4.000)"]},
+  {id:3,name:"Papas especiales",category:"🍟 Acompañamientos",price:10000,description:"Papas crocantes con salsa especial.",image_url:"",sold_out:false,extras:[]},
+  {id:4,name:"Limonada natural",category:"🥤 Bebidas",price:7000,description:"Limonada fresca preparada al momento.",image_url:"",sold_out:false,extras:["Sin azúcar"]}
+ ],
+ orders:[{id:1001,table_number:3,details:{items:[{name:"Hamburguesa clásica",quantity:2,price:18000,extras:[],notes:""},{name:"Limonada natural",quantity:2,price:7000,extras:[],notes:""}],total:50000,time:"12:35"},status:"pendiente",paid:false,created_at:new Date().toISOString()}],
+ alerts:[{id:2001,table_number:3,message:"El cliente solicita atención",status:"pendiente",created_at:new Date().toISOString()}],
+ bill_requests:[{id:3001,table_number:5,payment_method:"Efectivo",status:"pendiente",created_at:new Date().toISOString()}],
+ delivery_orders:[{id:4001,customer_name:"Laura Demo",customer_phone:"3000000000",delivery_address:"Dirección de ejemplo",delivery_notes:"Sin picante",items:[{name:"Hamburguesa BBQ",quantity:1,price:22000}],total:22000,status:"pendiente",created_at:new Date().toISOString()}],
+ reservations:[{id:5001,customer_name:"Carlos Demo",customer_phone:"3000000001",people:4,reservation_date:new Intl.DateTimeFormat("en-CA",{timeZone:"America/Bogota"}).format(new Date()),reservation_time:"19:00",status:"confirmado",created_at:new Date().toISOString()}],
+ product_change_history:[],monthly_excel_archives:[]
+};
+function demoLoad(){try{const saved=JSON.parse(localStorage.getItem(DEMO_KEY));return saved&&typeof saved==="object"?saved:structuredClone(demoSeed)}catch(e){return JSON.parse(JSON.stringify(demoSeed))}}
+let demoDB=demoLoad();
+function demoSave(){localStorage.setItem(DEMO_KEY,JSON.stringify(demoDB))}
+if(!localStorage.getItem(DEMO_KEY))demoSave();
+class DemoQuery{
+ constructor(table){this.table=table;this.action="select";this.payload=null;this.filters=[];this.orders=[];this.max=null;this.wantRows=false;this.one=null;this.ids=null}
+ select(){this.wantRows=true;return this} insert(v){this.action="insert";this.payload=v;return this} update(v){this.action="update";this.payload=v;return this} delete(){this.action="delete";return this}
+ eq(k,v){this.filters.push(r=>String(r[k])===String(v));return this} neq(k,v){this.filters.push(r=>String(r[k])!==String(v));return this} in(k,vs){this.filters.push(r=>vs.includes(r[k]));return this} gte(k,v){this.filters.push(r=>String(r[k])>=String(v));return this} lt(k,v){this.filters.push(r=>String(r[k])<String(v));return this}
+ order(k,o={}){this.orders.push([k,o.ascending!==false]);return this} limit(n){this.max=n;return this} single(){this.one="single";return this} maybeSingle(){this.one="maybe";return this}
+ then(resolve,reject){try{resolve(Promise.resolve(this.run()))}catch(e){if(reject)reject(e);else resolve(Promise.resolve({data:null,error:e}))}}
+ run(){if(!demoDB[this.table])demoDB[this.table]=[];let rows=demoDB[this.table];let matched=()=>rows.filter(r=>this.filters.every(f=>f(r)));
+  if(this.action==="insert") {const arr=(Array.isArray(this.payload)?this.payload:[this.payload]).map(v=>({id:v.id??(Math.max(0,...rows.map(x=>Number(x.id)||0))+1),created_at:v.created_at||new Date().toISOString(),...v}));rows.push(...arr);demoSave();return {data:this.wantRows?arr:null,error:null};}
+  if(this.action==="update"){const found=matched();found.forEach(r=>Object.assign(r,this.payload));demoSave();return {data:this.wantRows?found:null,error:null};}
+  if(this.action==="delete"){const found=matched();demoDB[this.table]=rows.filter(r=>!found.includes(r));demoSave();return {data:found,error:null};}
+  let found=matched();for(const [k,asc] of this.orders.slice().reverse())found.sort((a,b)=>{const x=a[k]??"",y=b[k]??"";return (x>y?1:x<y?-1:0)*(asc?1:-1)});if(this.max!=null)found=found.slice(0,this.max);
+  if(this.one==="single")return {data:found[0]||null,error:found.length?null:{message:"No se encontró el registro"}};
+  if(this.one==="maybe")return {data:found[0]||null,error:null};return {data:found,error:null};
+ }
+}
+const sb={from:(t)=>new DemoQuery(t),auth:{signInWithPassword:async({password})=>password==="1234"?{data:{user:DEMO_USER},error:null}:{data:null,error:{message:"Clave incorrecta"}},getUser:async()=>({data:{user:DEMO_USER},error:null}),signOut:async()=>({error:null})},channel:()=>({on(){return this},subscribe(){return this}}),removeChannel:async()=>({}),storage:{from:()=>({upload:async(path,file)=>({data:{path},error:null}),getPublicUrl:path=>({data:{publicUrl:""}})})}};
+
+const menu = [
+
+{
+
+id:1,
+
+image:"imagenes/hamburguesa1.jpg",
+
+name:"Hamburguesa clásica",
+
+category:"🍔 Hamburguesas",
+
+price:18000,
+
+icon:"🍔",
+
+description:"Pan suave, carne de res, queso, lechuga, tomate, cebolla y salsa especial.",
+
+extras:["Sin cebolla","Sin tomate","Queso extra (+$3.000)"]
+
+},
+
+{
+
+id:2,
+
+image:"imagenes/hamburguesa2.jpg",
+
+name:"Hamburguesa BBQ",
+
+category:"🍔 Hamburguesas",
+
+price:22000,
+
+icon:"🍔",
+
+description:"Pan artesanal, carne de res, queso cheddar, tocineta, cebolla caramelizada y salsa BBQ.",
+
+extras:["Sin cebolla","Queso extra (+$3.000)","Sin salsa BBQ"]
+
+},
+
+{
+
+id:3,
+
+image:"imagenes/hamburguesa3.jpg",
+
+name:"Hamburguesa doble",
+
+category:"🍔 Hamburguesas",
+
+price:28000,
+
+icon:"🍔",
+
+description:"Pan artesanal, doble carne de res, doble queso, lechuga, tomate y salsa de la casa.",
+
+extras:["Sin tomate","Queso extra (+$3.000)","Sin salsa"]
+
+},
+
+{
+
+id:4,
+
+image:"imagenes/pizza1.jpg",
+
+name:"Pizza de pepperoni",
+
+category:"🍕 Pizzas",
+
+price:22000,
+
+icon:"🍕",
+
+description:"Masa horneada, salsa de tomate, queso mozzarella y pepperoni.",
+
+extras:["Extra queso (+$3.000)","Sin pepperoni","Orilla tradicional"]
+
+},
+
+{
+
+id:5,
+
+image:"imagenes/pizza2.jpg",
+
+name:"Pizza hawaiana",
+
+category:"🍕 Pizzas",
+
+price:24000,
+
+icon:"🍕",
+
+description:"Masa horneada, salsa de tomate, mozzarella, jamón y piña.",
+
+extras:["Extra queso (+$3.000)","Sin piña","Sin jamón"]
+
+},
+
+{
+
+id:6,
+
+image:"imagenes/pizza3.jpg",
+
+name:"Pizza de pollo",
+
+category:"🍕 Pizzas",
+
+price:25000,
+
+icon:"🍕",
+
+description:"Masa horneada, salsa de tomate, mozzarella, pollo desmechado y maíz.",
+
+extras:["Extra queso (+$3.000)","Sin maíz","Extra pollo (+$4.000)"]
+
+},
+
+{
+
+id:7,
+
+image:"imagenes/perro1.jpg",
+
+name:"Perro tradicional",
+
+category:"🌭 Perros calientes",
+
+price:15000,
+
+icon:"🌭",
+
+description:"Pan suave, salchicha, papas trituradas, salsa de tomate, mayonesa y mostaza.",
+
+extras:["Sin mostaza","Sin mayonesa","Queso extra (+$2.000)"]
+
+},
+
+{
+
+id:8,
+
+image:"imagenes/perro2.jpg",
+
+name:"Perro especial",
+
+category:"🌭 Perros calientes",
+
+price:19000,
+
+icon:"🌭",
+
+description:"Pan suave, salchicha, queso, tocineta, papas trituradas y salsas de la casa.",
+
+extras:["Sin tocineta","Queso extra (+$2.000)","Sin salsa"]
+
+},
+
+{
+
+id:9,
+
+image:"imagenes/perro3.jpg",
+
+name:"Perro hawaiano",
+
+category:"🌭 Perros calientes",
+
+price:20000,
+
+icon:"🌭",
+
+description:"Pan suave, salchicha, jamón, piña, queso mozzarella y salsas especiales.",
+
+extras:["Sin piña","Sin jamón","Queso extra (+$2.000)"]
+
+},
+
+{
+
+id:10,
+
+image:"imagenes/papas1.jpg",
+
+name:"Papas a la francesa",
+
+category:"🍟 Acompañamientos",
+
+price:9000,
+
+icon:"🍟",
+
+description:"Bastones de papa fritos y ligeramente salados, servidos calientes.",
+
+extras:["Sin sal","Salsa de tomate","Mayonesa"]
+
+},
+
+{
+
+id:11,
+
+image:"imagenes/papas2.jpg",
+
+name:"Papas especiales",
+
+category:"🍟 Acompañamientos",
+
+price:14000,
+
+icon:"🍟",
+
+description:"Papas fritas cubiertas con queso derretido, tocineta y salsa especial.",
+
+extras:["Sin tocineta","Queso extra (+$2.000)","Salsa aparte"]
+
+},
+
+{
+
+id:12,
+
+image:"imagenes/nuggets1.jpg",
+
+name:"Nuggets de pollo",
+
+category:"🍟 Acompañamientos",
+
+price:13000,
+
+icon:"🍗",
+
+description:"Trozos de pollo apanados y crujientes, acompañados de salsa de tomate.",
+
+extras:["Sin salsa","Mayonesa","Salsa BBQ"]
+
+},
+
+{
+
+id:13,
+
+image:"imagenes/limonada1.jpg",
+
+name:"Limonada natural",
+
+category:"🥤 Bebidas",
+
+price:7000,
+
+icon:"🍋",
+
+description:"Bebida preparada con limón natural, agua, hielo y azúcar.",
+
+extras:["Sin azúcar","Poca azúcar","Hielo aparte"]
+
+},
+
+{
+
+id:14,
+
+image:"imagenes/gaseosa1.jpg",
+
+name:"Gaseosa",
+
+category:"🥤 Bebidas",
+
+price:5000,
+
+icon:"🥤",
+
+description:"Bebida gaseosa refrescante servida fría.",
+
+extras:["Sin hielo","Hielo aparte"]
+
+},
+
+{
+
+id:15,
+
+image:"imagenes/jugo1.jpg",
+
+name:"Jugo natural",
+
+category:"🥤 Bebidas",
+
+price:8000,
+
+icon:"🧃",
+
+description:"Jugo preparado con fruta natural, agua o leche y azúcar.",
+
+extras:["Con agua","Con leche","Sin azúcar","Poca azúcar"]
+
+}
+
+];
+
+let currentTable = null;
+
+let cart = [];
+
+let selectedProduct = null;
+
+let orders = [];
+let deliveryOrders = [];
+let reservations = [];
+
+let alerts = [];
+
+let billRequests = [];
+let editingProductId = null;
+let productHistory = [];
+let productsTableReady = false;
+let kitchenRealtime = null;
+let refreshingKitchen = false;
+
+const money = n => new Intl.NumberFormat("es-CO", {
+
+style:"currency",
+
+currency:"COP",
+
+maximumFractionDigits:0
+
+}).format(n);
+
+const $ = id => document.getElementById(id);
+
+function showView(id) {
+
+["view-qr","view-client","view-kitchen"].forEach(v => {
+
+$(v).classList.toggle("hidden",v !== id);
+
+});
+
+// El acceso a Administración solo aparece en la pantalla principal.
+$("admin-access-button").classList.toggle("hidden", id !== "view-qr");
+$("orders-reservations-button").classList.toggle("hidden", id !== "view-qr");
+
+$("cartbar").classList.add("hidden");
+
+}
+
+function showModal(id) {
+
+$(id).classList.remove("hidden");
+
+}
+
+function hideModal(id) {
+
+$(id).classList.add("hidden");
+
+}
+
+function init() {
+
+for (let i=1; i<=15; i++) {
+
+let b = document.createElement("button");
+
+b.className = "table-btn";
+
+b.textContent = "Mesa " + i;
+
+b.onclick = () => selectTable(i);
+
+$("tables").append(b);
+
+}
+
+renderMenu();
+loadPublicProducts().catch(error=>console.warn("Menú administrable aún no configurado:",error));
+subscribePublicProductMenu();
+const mesaQR = Number(new URLSearchParams(location.search).get("mesa"));
+if (Number.isInteger(mesaQR) && mesaQR >= 1 && mesaQR <= 15) {
+    selectTable(mesaQR);
+}
+renderKitchen();
+}
+
+function selectTable(n) {
+
+currentTable = n;
+
+cart = [];
+
+$("table-title").textContent = "Mesa #" + n;
+
+$("table-badge").textContent = "Mesa #" + n;
+
+$("table-badge").classList.remove("hidden");
+
+showView("view-client");
+
+updateCart();
+
+renderClientOrders();
+
+}
+
+function leaveTable() {
+
+currentTable = null;
+
+cart = [];
+
+$("table-badge").classList.add("hidden");
+
+showView("view-qr");
+
+updateCart();
+
+}
+
+function renderMenu() {
+
+const categories = [...new Set(menu.map(p => p.category || "⭐ Otros"))];
+
+$("menu-categories").innerHTML = categories.map((category, index) => {
+
+const products = menu.filter(product => product.category === category && !product.soldOut);
+
+return `
+
+<section class="menu-category">
+
+<button
+
+type="button"
+
+id="category-button-${index}"
+
+class="category-toggle"
+
+aria-expanded="false"
+
+aria-controls="category-products-${index}"
+
+onclick="toggleCategory(${index})">
+
+<span>${category}</span>
+
+<span class="category-arrow">＋</span>
+
+</button>
+
+<div id="category-products-${index}" class="category-products hidden">
+
+<div class="products">
+
+${products.map(p => `
+
+<article class="product">
+
+<div class="food-icon"><img src="${p.image || ''}" alt="Imagen de ${p.name}" loading="lazy" onerror="this.remove();"></div>
+
+<div class="product-info">
+
+<h3>${p.name}</h3>
+
+<div class="price">${money(p.price)}</div>
+
+<p class="product-description">${p.description}</p>
+
+</div>
+
+<button onclick="customize(${p.id})">Agregar</button>
+
+</article>
+
+`).join("")}
+
+</div>
+
+</div>
+
+</section>
+
+`;
+
+}).join("");
+
+}
+
+function toggleCategory(index) {
+
+const products = $("category-products-" + index);
+
+const button = $("category-button-" + index);
+
+const isOpening = products.classList.contains("hidden");
+
+products.classList.toggle("hidden");
+
+button.classList.toggle("active", isOpening);
+
+button.setAttribute("aria-expanded", String(isOpening));
+
+button.querySelector(".category-arrow").textContent = isOpening ? "−" : "＋";
+
+}
+
+function customize(id) {
+
+selectedProduct = menu.find(p => p.id === id);
+
+$("modal-name").textContent = selectedProduct.name;
+
+$("modal-price").textContent = money(selectedProduct.price);
+
+$("product-quantity").value = 1;
+
+$("notes").value = "";
+
+$("extras").innerHTML = selectedProduct.extras.length
+
+? `<b>Personaliza tu producto</b>` +
+
+selectedProduct.extras.map((x,i) => `
+
+<label class="check">
+
+<input type="checkbox" value="${x}" id="extra${i}">
+
+${x}
+
+</label>
+
+`).join("")
+
+: "";
+
+showModal("product-modal");
+
+}
+
+function changeQuantity(delta) {
+
+const input = $("product-quantity");
+
+let value = parseInt(input.value,10) || 1;
+
+input.value = Math.max(1,Math.min(99,value+delta));
+
+}
+
+function addToCart() {
+
+let extras = [...$("extras").querySelectorAll("input:checked")].map(x => x.value);
+
+let notes = $("notes").value.trim();
+
+let quantity = Math.max(
+
+1,
+
+Math.min(99,parseInt($("product-quantity").value,10) || 1)
+
+);
+
+cart.push({
+
+id:Date.now()+Math.random(),
+
+name:selectedProduct.name,
+
+price:selectedProduct.price,
+
+quantity,
+
+extras,
+
+notes
+
+});
+
+hideModal("product-modal");
+
+updateCart();
+
+}
+
+function total() {
+
+return cart.reduce((s,x) => s+x.price*x.quantity,0);
+
+}
+
+function updateCart() {
+
+$("cart-count").textContent = cart.reduce((s,x) => s+x.quantity,0);
+
+$("bar-total").textContent = money(total());
+
+$("cartbar").classList.toggle(
+
+"hidden",
+
+!currentTable || cart.length === 0
+
+);
+
+}
+
+function openCart() {
+
+if (!cart.length) return;
+
+$("cart-table").textContent = "Mesa #" + currentTable;
+
+$("cart-lines").innerHTML = cart.map((x,i) => `
+
+<div class="cart-line">
+
+<div>
+
+<b>${x.name}</b>
+
+<div class="muted" style="font-size:.83rem">
+
+Cantidad: ${x.quantity} ·
+
+${[...x.extras,x.notes].filter(Boolean).join(" · ")}
+
+</div>
+
+<span>${money(x.price*x.quantity)}</span>
+
+</div>
+
+<button class="small-btn" onclick="removeItem(${i})">Quitar</button>
+
+</div>
+
+`).join("");
+
+$("modal-total").textContent = money(total());
+
+showModal("cart-modal");
+
+}
+
+function removeItem(i) {
+
+cart.splice(i,1);
+
+if (!cart.length) {
+
+hideModal("cart-modal");
+
+} else {
+
+openCart();
+
+}
+
+updateCart();
+
+}
+
+async function sendOrder() {
+    if (!cart.length || !currentTable) return;
+    const orderItems = cart.map(item => ({...item}));
+    const orderTotal = total();
+    const orderTime = new Date().toLocaleTimeString("es-CO", {hour:"2-digit", minute:"2-digit"});
+
+    const {error} = await sb.from("orders").insert({
+        table_number: currentTable,
+        details: {items: orderItems, total: orderTotal, time: orderTime},
+        status: "pendiente"
+    });
+
+    if (error) {
+        console.error("Error guardando pedido:", error);
+        alert("No se pudo enviar el pedido. Revisa tu conexión e inténtalo nuevamente.");
+        return;
+    }
+
+    orders.push({number: orders.length+1, table: currentTable, items: orderItems,
+        total: orderTotal, time: orderTime, status: "Recibido", paid: false});
+    cart = [];
+    hideModal("cart-modal");
+    updateCart();
+    renderClientOrders();
+    alert("¡Pedido guardado en MenúX!");
+}
+
+async function callWaiter() {
+    if (!currentTable) return;
+    const {error} = await sb.from("alerts").insert({
+        table_number: currentTable,
+        message: "El cliente solicita atención",
+        status: "pendiente"
+    });
+    if (error) {
+        console.error("Error enviando llamado:", error);
+        alert("No se pudo enviar el llamado. Inténtalo nuevamente.");
+        return;
+    }
+    alerts.push({table: currentTable, time: new Date().toLocaleTimeString("es-CO", {hour:"2-digit", minute:"2-digit"})});
+    alert("Aviso enviado al personal.");
+}
+
+function requestBill() {
+
+if (!currentTable) return;
+
+if (billRequests.some(r => r.table===currentTable && r.status==="Pendiente")) {
+
+alert("Ya solicitaste la cuenta. El personal fue avisado.");
+
+return;
+
+}
+
+showModal("bill-modal");
+
+}
+
+async function confirmBillRequest() {
+    if (!currentTable) return;
+    const paymentMethod = $("bill-payment").value;
+    const {error} = await sb.from("bill_requests").insert({
+        table_number: currentTable,
+        payment_method: paymentMethod,
+        status: "pendiente"
+    });
+    if (error) {
+        console.error("Error solicitando cuenta:", error);
+        alert("No se pudo enviar la solicitud. Revisa la conexión e inténtalo nuevamente.");
+        return;
+    }
+    billRequests.push({table: currentTable, payment: paymentMethod,
+        time: new Date().toLocaleTimeString("es-CO", {hour:"2-digit", minute:"2-digit"}),
+        status: "Pendiente"});
+    hideModal("bill-modal");
+    alert("¡Solicitud de cuenta enviada! Un mesero se acercará a tu mesa.");
+}
+
+function renderClientOrders() {
+
+const mine = orders.filter(
+
+o => o.table === currentTable && !o.paid
+
+);
+
+$("client-orders").innerHTML = mine.length
+
+? mine.map(o => `
+
+<article class="client-order">
+
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+
+<b>Pedido #${o.number}</b>
+
+<span class="tag">${o.status}</span>
+
+</div>
+
+<div class="muted" style="font-size:.82rem">
+
+Enviado a las ${o.time}
+
+</div>
+
+<ul>
+
+${o.items.map(x => `
+
+<li>
+
+${x.quantity} × ${x.name} — ${money(x.price*x.quantity)}
+
+${x.extras.length ? `<div class="muted">${x.extras.join(", ")}</div>` : ""}
+
+${x.notes ? `<div class="muted">Nota: ${x.notes}</div>` : ""}
+
+</li>
+
+`).join("")}
+
+</ul>
+
+<b>Total: ${money(o.total)}</b>
+
+<div class="muted">Pendiente de pago</div>
+
+</article>
+
+`).join("")
+
+: '<div class="panel muted">No tienes pedidos pendientes. Tu cuenta está en $0.</div>';
+
+}
+
+function openPin() {
+// Bloquea el acceso si no se está en la pantalla principal.
+if ($("view-qr").classList.contains("hidden")) return;
+$("kitchen-password").value = "";
+$("pin-error").textContent = "";
+showModal("pin-modal");
+}
+
+async function loginKitchen() {
+ // La administración solo se puede abrir desde la pantalla principal.
+ if ($("view-qr").classList.contains("hidden")) {
+   hideModal("pin-modal");
+   return;
+ }
+ const password = $("kitchen-password").value;
+ $("pin-error").textContent = "";
+ if (password !== "1234") { $("pin-error").textContent = "Clave incorrecta. Usa la clave demo 1234."; return; }
+ hideModal("pin-modal");
+ showView("view-kitchen");
+ try { await refreshKitchenData(); await loadManagedProducts(); await loadProductHistory(); subscribeKitchenRealtime(); showKitchenHome(); }
+ catch (err) { console.error(err); alert("No se pudieron cargar algunos datos de demostración."); }
+}
+
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+
+async function loadPublicProducts(){
+ const {data,error}=await sb.from("products").select("*").order("id",{ascending:true});
+ if(error)throw error;
+ if(data && data.length)applyDatabaseProducts(data);
+}
+function subscribePublicProductMenu(){
+ sb.channel("sabor-digital-public-menu").on("postgres_changes",{event:"*",schema:"public",table:"products"},()=>loadPublicProducts().catch(console.error)).subscribe();
+}
+
+async function loadManagedProducts() {
+ const {data,error}=await sb.from("products").select("*").order("id",{ascending:true});
+ if(error) throw error;
+ if(!data || data.length===0){
+   const seed=menu.map(p=>({name:p.name,category:p.category,price:p.price,description:p.description,image_url:p.image||null,sold_out:false,extras:p.extras||[]}));
+   const {data:inserted,error:insertError}=await sb.from("products").insert(seed).select();
+   if(insertError) throw insertError;
+   applyDatabaseProducts(inserted||[]);
+ } else applyDatabaseProducts(data);
+}
+
+function applyDatabaseProducts(rows){
+ menu.splice(0,menu.length,...rows.map(row=>({id:row.id,name:row.name,category:row.category||"⭐ Otros",price:Number(row.price||0),description:row.description||"",image:row.image_url||"",soldOut:Boolean(row.sold_out),extras:Array.isArray(row.extras)?row.extras:[],icon:(row.category||"").split(" ")[0]||"🍽️"})));
+ renderMenu();
+}
+
+async function loadProductHistory(){
+ const {data,error}=await sb.from("product_change_history").select("*").order("created_at",{ascending:false}).limit(500);
+ if(error) throw error;
+ productHistory=data||[];
+ renderProductHistory();
+}
+
+async function recordProductChange(productId,productName,action,details){
+ const user=(await sb.auth.getUser()).data.user;
+ const {error}=await sb.from("product_change_history").insert({product_id:productId||null,product_name:productName,action,details,changed_by:user?.email||user?.id||"Administrador"});
+ if(error) throw error;
+}
+
+function showProducts(){hideKitchenPanels("products");$("products-panel").classList.remove("hidden");setKitchenTab("products");renderManagedProducts();}
+function showProductHistory(){hideKitchenPanels("history");$("history-panel").classList.remove("hidden");setKitchenTab("history");loadProductHistory().catch(e=>{console.error(e);$("product-history-list").textContent="No se pudo cargar el historial. Inténtalo de nuevo.";});}
+function hideKitchenPanels(except){["kitchen-main","deliveries-panel","reservations-panel","accounts-panel","sales-panel","products-panel","history-panel"].forEach(id=>$(id).classList.add("hidden"));}
+function setKitchenTab(tab){["home","deliveries","reservations","accounts","sales","products","history"].forEach(k=>$("tab-"+k).classList.toggle("active",k===tab));}
+
+function clearManagedProductsSearch(){const field=$("managed-products-search");if(field)field.value="";renderManagedProducts();}
+
+function renderManagedProducts(){
+ const target=$("managed-products"); if(!target)return;
+ const query=($("managed-products-search")?.value||"").trim().toLocaleLowerCase("es");
+ const filtered=menu.filter(p=>`${p.name||""} ${p.category||""} ${p.description||""}`.toLocaleLowerCase("es").includes(query));
+ target.innerHTML=filtered.map(p=>`<article class="product-admin-card">
+  ${p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">`:`<div style="height:100px;display:grid;place-items:center;background:#f5f5f4;border-radius:10px">🍽️ Sin imagen</div>`}
+  <h3>${escapeHTML(p.name)}</h3><div><b>${money(p.price)}</b> · ${escapeHTML(p.category)}</div>
+  <div class="${p.soldOut?'stock-out':''}">${p.soldOut?'AGOTADO':'Disponible'}</div>
+  <div class="product-admin-actions"><button class="secondary" onclick="editManagedProduct(${Number(p.id)})">✏️ Editar</button><button class="${p.soldOut?'success':'warning'}" onclick="toggleSoldOut(${Number(p.id)})">${p.soldOut?'Reactivar':'Agotado'}</button></div>
+ </article>`).join("")||(query?'<p class="muted">No se encontraron productos con esa búsqueda.</p>':'<p class="muted">No hay productos.</p>');
+}
+
+function resetProductForm(){editingProductId=null;["manage-product-name","manage-product-price","manage-product-description"].forEach(id=>$(id).value="");$("manage-product-image").value="";$("product-form-title").textContent="Añadir producto";$("cancel-product-edit").classList.add("hidden");$("product-form-message").textContent="";}
+function editManagedProduct(id){const p=menu.find(x=>Number(x.id)===Number(id));if(!p)return;editingProductId=id;$("manage-product-name").value=p.name;$("manage-product-category").value=p.category;$("manage-product-price").value=p.price;$("manage-product-description").value=p.description;$("product-form-title").textContent="Editar producto";$("cancel-product-edit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+
+async function uploadProductImage(file){
+ if(!file)return null;
+ if(!file.type.startsWith("image/"))throw new Error("Selecciona un archivo de imagen.");
+ if(file.size>5*1024*1024)throw new Error("La imagen no puede superar 5 MB.");
+ return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("No se pudo leer la imagen."));reader.readAsDataURL(file);});
+}
+async function saveManagedProduct(){
+ const name=$("manage-product-name").value.trim(),category=$("manage-product-category").value,price=Number($("manage-product-price").value),description=$("manage-product-description").value.trim(),file=$("manage-product-image").files[0];
+ if(!name||!Number.isFinite(price)||price<0){alert("Escribe un nombre y un precio válido.");return;}
+ const button=document.querySelector('#products-panel .primary');if(button){button.disabled=true;button.textContent="Guardando...";}
+ try{
+  const old=editingProductId?menu.find(p=>Number(p.id)===Number(editingProductId)):null;
+  const imageUrl=await uploadProductImage(file);
+  const payload={name,category,price,description,image_url:imageUrl||(old?.image||null),sold_out:old?.soldOut||false,extras:old?.extras||[]};
+  let saved;
+  if(editingProductId){const {data,error}=await sb.from("products").update(payload).eq("id",editingProductId).select().single();if(error)throw error;saved=data;}
+  else{const {data,error}=await sb.from("products").insert(payload).select().single();if(error)throw error;saved=data;}
+  const {data,error}=await sb.from("products").select("*").order("id",{ascending:true});if(error)throw error;applyDatabaseProducts(data||[]);renderManagedProducts();resetProductForm();$("product-form-message").textContent="Producto guardado correctamente.";
+ }catch(e){console.error(e);alert("No se pudo guardar el producto: "+(e.message||e));}
+ finally{if(button){button.disabled=false;button.textContent="💾 Guardar producto";}}
+}
+
+async function toggleSoldOut(id){const p=menu.find(x=>Number(x.id)===Number(id));if(!p)return;const soldOut=!p.soldOut;try{const {error}=await sb.from("products").update({sold_out:soldOut}).eq("id",id);if(error)throw error;p.soldOut=soldOut;renderMenu();renderManagedProducts();}catch(e){console.error(e);alert("No se pudo cambiar la disponibilidad: "+(e.message||e));}}
+
+function renderProductHistory(){const target=$("product-history-list");if(!target)return;target.innerHTML=productHistory.length?productHistory.map(h=>`<div class="history-row"><b>${escapeHTML(h.action)}</b> · ${escapeHTML(h.product_name||"Producto")}<div>${escapeHTML(h.details||"")}</div><small class="muted">${h.created_at?new Date(h.created_at).toLocaleString("es-CO"):"Fecha no disponible"} · ${escapeHTML(h.changed_by||"Administrador")}</small></div>`).join(""):'<p class="muted">Todavía no hay cambios registrados.</p>';}
+
+async function refreshKitchenData() {
+if (refreshingKitchen) return;
+refreshingKitchen = true;
+try {
+    const [ordersResult, alertsResult, billsResult, deliveriesResult, reservationsResult] = await Promise.all([
+        sb.from("orders").select("*").order("created_at", {ascending:true}),
+        sb.from("alerts").select("*").order("created_at", {ascending:true}),
+        sb.from("bill_requests").select("*").order("created_at", {ascending:true}),
+        sb.from("delivery_orders").select("*").order("created_at", {ascending:false}),
+        sb.from("reservations").select("*").order("reservation_date", {ascending:true}).order("reservation_time", {ascending:true})
+    ]);
+    if (ordersResult.error) throw ordersResult.error;
+    if (alertsResult.error) throw alertsResult.error;
+    if (billsResult.error) throw billsResult.error;
+    if (deliveriesResult.error) throw deliveriesResult.error;
+    if (reservationsResult.error) throw reservationsResult.error;
+    orders = (ordersResult.data || []).map(row => {
+        const details = row.details || {};
+        const created = row.created_at ? new Date(row.created_at) : new Date();
+        return {
+            id: row.id,
+            number: row.id,
+            createdAt: row.created_at || null,
+            table: Number(row.table_number),
+            items: Array.isArray(details.items) ? details.items : [],
+            total: Number(details.total || 0),
+            time: details.time || created.toLocaleTimeString("es-CO", {hour:"2-digit", minute:"2-digit"}),
+            status: row.status || "pendiente",
+            paid: Boolean(row.paid)
+        };
+    });
+    alerts = (alertsResult.data || []).map(row => ({
+        id: row.id, table: Number(row.table_number), message: row.message || "El cliente solicita atención",
+        status: row.status || "pendiente",
+        time: row.created_at ? new Date(row.created_at).toLocaleTimeString("es-CO", {hour:"2-digit", minute:"2-digit"}) : ""
+    }));
+    billRequests = (billsResult.data || []).map(row => ({
+        id: row.id, table: Number(row.table_number), payment: row.payment_method || "No especificado",
+        time: row.created_at ? new Date(row.created_at).toLocaleTimeString("es-CO", {hour:"2-digit", minute:"2-digit"}) : "",
+        status: row.status || "pendiente"
+    }));
+    deliveryOrders = (deliveriesResult.data || []).map(row => ({
+        id: row.id,
+        customerName: row.customer_name || "Cliente",
+        phone: row.customer_phone || "",
+        address: row.delivery_address || "",
+        notes: row.delivery_notes || "",
+        items: Array.isArray(row.items) ? row.items : [],
+        total: Number(row.total || 0),
+        status: row.status || "pendiente",
+        createdAt: row.created_at || null
+    }));
+    reservations = (reservationsResult.data || []).map(row => ({
+        id: row.id, customerName: row.customer_name || "Cliente", phone: row.customer_phone || "",
+        people: row.people || "", reservationDate: row.reservation_date || "", reservationTime: row.reservation_time || "",
+        status: row.status || "pendiente", createdAt: row.created_at || null
+    }));
+    renderKitchen();
+    renderDeliveryOrders();
+    renderReservations();
+    renderAccounts();
+} finally {
+    refreshingKitchen = false;
+}
+}
+
+function subscribeKitchenRealtime() {
+if (kitchenRealtime) sb.removeChannel(kitchenRealtime);
+kitchenRealtime = sb.channel("sabor-digital-kitchen")
+    .on("postgres_changes", {event:"*", schema:"public", table:"orders"}, () => refreshKitchenData().catch(console.error))
+    .on("postgres_changes", {event:"*", schema:"public", table:"alerts"}, () => refreshKitchenData().catch(console.error))
+    .on("postgres_changes", {event:"*", schema:"public", table:"bill_requests"}, () => refreshKitchenData().catch(console.error))
+    .on("postgres_changes", {event:"*", schema:"public", table:"delivery_orders"}, () => refreshKitchenData().catch(console.error))
+    .on("postgres_changes", {event:"*", schema:"public", table:"reservations"}, () => refreshKitchenData().catch(console.error))
+    .on("postgres_changes", {event:"*", schema:"public", table:"products"}, async () => {try{const {data}=await sb.from("products").select("*").order("id");if(data)applyDatabaseProducts(data);}catch(e){console.error(e);}})
+    .on("postgres_changes", {event:"INSERT", schema:"public", table:"product_change_history"}, () => loadProductHistory().catch(console.error))
+    .subscribe();
+}
+
+async function markAlertAttended(id) {
+const {error} = await sb.from("alerts").update({status:"atendida"}).eq("id", id);
+if (error) { alert("No se pudo actualizar la alerta."); console.error(error); return; }
+await refreshKitchenData();
+}
+
+async function markBillAttended(id) {
+const {error} = await sb.from("bill_requests").update({status:"atendida"}).eq("id", id);
+if (error) { alert("No se pudo actualizar la solicitud de cuenta."); console.error(error); return; }
+await refreshKitchenData();
+}
+
+async function updateOrderStatus(id, status) {
+const {error} = await sb.from("orders").update({status}).eq("id", id);
+if (error) { alert("No se pudo actualizar el pedido."); console.error(error); return; }
+await refreshKitchenData();
+}
+
+async function closeKitchen() {
+if (kitchenRealtime) {
+    await sb.removeChannel(kitchenRealtime);
+    kitchenRealtime = null;
+}
+await sb.auth.signOut();
+showView(currentTable ? "view-client" : "view-qr");
+}
+
+function showKitchenHome() {hideKitchenPanels("home");$("kitchen-main").classList.remove("hidden");setKitchenTab("home");renderKitchen();}
+function showReservations(){hideKitchenPanels("reservations");$("reservations-panel").classList.remove("hidden");setKitchenTab("reservations");renderReservations();}
+function showDeliveryOrders(){hideKitchenPanels("deliveries");$("deliveries-panel").classList.remove("hidden");setKitchenTab("deliveries");renderDeliveryOrders();}
+function renderDeliveryOrders(){
+ const today = colombiaDayKey();
+ const statusOf = o => String(o.status || "pendiente").toLowerCase();
+ const isFromToday = o => {
+   const raw = o.createdAt || o.created_at;
+   if (!raw) return false;
+   const date = new Date(raw);
+   return !Number.isNaN(date.getTime()) && colombiaDayKey(date) === today;
+ };
+ const renderGroup=(elementId,items,emptyText)=>{
+   const target=$(elementId);if(!target)return;
+   target.innerHTML=items.length?items.map(o=>{
+     const rawDate=o.createdAt||o.created_at;
+     const date=rawDate?new Date(rawDate).toLocaleString("es-CO",{timeZone:"America/Bogota"}):"Fecha no disponible";
+     const status=statusOf(o);
+     const badge=status==="confirmado"?"<span class='tag' style='background:#dcfce7;color:#166534'>CONFIRMADO</span>":status==="cancelado"?"<span class='tag' style='background:#fee2e2;color:#991b1b'>CANCELADO</span>":"<span class='tag'>PENDIENTE</span>";
+     const itemsList=Array.isArray(o.items)?o.items:[];
+     return `<article class="order">
+       <div class="order-top"><div><b>Pedido domicilio #${escapeHTML(String(o.id).slice(0,8))}</b><div class="muted">${escapeHTML(date)}</div></div>${badge}</div>
+       <p><b>Cliente:</b> ${escapeHTML(o.customerName)}</p>
+       <p><b>Celular:</b> ${escapeHTML(o.phone)}</p>
+       <p><b>Dirección:</b> ${escapeHTML(o.address)}</p>
+       ${o.notes?`<p><b>Indicaciones:</b> ${escapeHTML(o.notes)}</p>`:""}
+       <ul>${itemsList.map(x=>`<li><b>${Number(x.quantity||0)} × ${escapeHTML(x.name||"Producto")}</b> · ${money(Number(x.price||0)*Number(x.quantity||0))}${Array.isArray(x.extras)&&x.extras.length?`<div class="muted">${escapeHTML(x.extras.join(", "))}</div>`:""}${x.notes?`<div class="muted">Nota: ${escapeHTML(x.notes)}</div>`:""}</li>`).join("")}</ul>
+       <hr style="border:0;border-top:1px solid var(--line)">
+       <p><b>Total: ${money(o.total)}</b></p>
+       ${status==="pendiente"?`<div class="product-admin-actions"><button class="success" onclick="updateDeliveryStatus('${String(o.id)}','confirmado')">✓ Confirmado</button><button class="small-btn" onclick="updateDeliveryStatus('${String(o.id)}','cancelado')">✕ Cancelado</button></div>`:""}
+     </article>`;
+   }).join(""):`<div class="panel muted" style="grid-column:1/-1;text-align:center">${emptyText}</div>`;
+ };
+ // Los pendientes siguen visibles hasta ser gestionados. El historial de confirmados/cancelados
+ // solo muestra registros creados durante el día actual en la zona horaria de Colombia.
+ renderGroup("delivery-orders",deliveryOrders.filter(o=>statusOf(o)==="pendiente"),"No hay domicilios pendientes.");
+ const todayHistory=deliveryOrders.filter(o=>["confirmado","cancelado"].includes(statusOf(o))&&isFromToday(o));
+ renderGroup("delivery-confirmed-orders",todayHistory.filter(o=>statusOf(o)==="confirmado"),"Todavía no hay domicilios confirmados hoy.");
+ renderGroup("delivery-cancelled-orders",todayHistory.filter(o=>statusOf(o)==="cancelado"),"Todavía no hay domicilios cancelados hoy.");
+}
+async function updateDeliveryStatus(id,status){
+ if(!["confirmado","cancelado"].includes(status))return;
+ const message=status==="confirmado"?"¿Confirmas este pedido? Su total se sumará a ventas y Excel.":"¿Seguro que deseas cancelar este pedido? No se sumará a ventas.";
+ if(!confirm(message))return;
+ const payload={status,confirmed_at:status==="confirmado"?new Date().toISOString():null,resolved_at:new Date().toISOString()};
+ try{
+   const {data,error}=await sb.from("delivery_orders").update(payload).eq("id",id).eq("status","pendiente").select("id,status").maybeSingle();
+   if(error)throw error;
+   if(!data){
+     alert("No se actualizó ningún registro. Puede que el pedido ya no esté pendiente o que las políticas RLS de Supabase estén bloqueando la actualización. Ejecuta el SQL de reparación incluido.");
+     return;
+   }
+   await refreshKitchenData();
+   if($("sales-panel")&&!$("sales-panel").classList.contains("hidden"))renderSalesReport();
+ }catch(error){
+   console.error("Error real al actualizar domicilio:",error);
+   const detail=[error.message,error.details,error.hint,error.code].filter(Boolean).join("\\n");
+   alert("No se pudo actualizar el domicilio en esta demostración.\\n\\nDetalle: "+(detail||"Error desconocido")+"\\n\\nEjecuta el SQL de reparación y vuelve a intentarlo.");
+ }
+}
+function reservationDateToday(){return colombiaDayKey(new Date());}
+function renderReservations(){
+ const today=reservationDateToday();
+ const pending=reservations.filter(r=>r.reservationDate===today&&String(r.status).toLowerCase()==="pendiente");
+ const confirmed=reservations.filter(r=>r.reservationDate===today&&String(r.status).toLowerCase()==="confirmado");
+ const attended=reservations.filter(r=>r.reservationDate===today&&String(r.status).toLowerCase()==="asistio");
+ const render=(items,action)=>items.length?items.map(r=>`<article class="order"><div class="order-top"><div><b>Reserva #${escapeHTML(String(r.id).slice(0,8))}</b><div class="muted">${escapeHTML(r.reservationDate)} · ${escapeHTML(r.reservationTime)}</div></div><span class="tag">${action==="pending"?"PENDIENTE":action==="attended"?"ASISTIÓ":"CONFIRMADA"}</span></div><p><b>Nombre:</b> ${escapeHTML(r.customerName)}</p><p><b>Celular:</b> ${escapeHTML(r.phone)}</p><p><b>Personas:</b> ${escapeHTML(r.people)}</p>${action==="pending"?`<div class="product-admin-actions"><button class="success" onclick="updateReservationStatus('${String(r.id)}','confirmado')">✓ Confirmado</button><button class="small-btn" onclick="updateReservationStatus('${String(r.id)}','cancelado')">✕ Cancelado</button></div>`:action==="confirmed"?`<div class="product-admin-actions"><button class="success" onclick="updateReservationStatus('${String(r.id)}','asistio')">✓ Asistencia</button></div>`:""}</article>`).join(""):'<div class="panel muted" style="grid-column:1/-1;text-align:center">No hay reservas para mostrar.</div>';
+ $("reservation-pending-list").innerHTML=render(pending,"pending");
+ $("reservation-confirmed-list").innerHTML=render(confirmed,"confirmed");
+ $("reservation-confirmed-count").textContent=confirmed.length;
+ $("home-confirmed-reservations").innerHTML=render(confirmed,"confirmed");
+ $("reservation-attended-list").innerHTML=render(attended,"attended");
+ $("reservation-attended-count").textContent=attended.length;
+}
+async function updateReservationStatus(id,status){
+ if(!["confirmado","cancelado","asistio"].includes(status))return;
+ const prompts={confirmado:"¿Confirmas esta reserva?",cancelado:"¿Deseas cancelar esta reserva?",asistio:"¿Registrar que el cliente asistió?"};
+ if(!confirm(prompts[status]))return;
+ try{
+  const expected=status==="asistio"?"confirmado":"pendiente";
+  const {data,error}=await sb.from("reservations").update({status,resolved_at:new Date().toISOString()}).eq("id",id).eq("status",expected).select("id,status").maybeSingle();
+  if(error)throw error;
+  if(!data){alert("No se actualizó la reserva. Puede que la reserva ya haya sido gestionada.");return;}
+  await refreshKitchenData();
+ }catch(e){console.error("Error actualizando reserva:",e);alert("No se pudo actualizar la reserva: "+[e.message,e.details,e.hint,e.code].filter(Boolean).join(" · "));}
+}
+
+function showAccounts() {hideKitchenPanels("accounts");$("accounts-panel").classList.remove("hidden");setKitchenTab("accounts");renderAccounts();}
+function showSales() {hideKitchenPanels("sales");$("sales-panel").classList.remove("hidden");setKitchenTab("sales");renderSalesReport();archivePreviousMonthIfNeeded();}
+async function refreshSalesReport() {try{await refreshKitchenData();renderSalesReport();}catch(error){console.error("Error actualizando ventas:",error);alert("No se pudo actualizar el reporte. Revisa la conexión.");}}
+
+function getConfirmedDeliverySales(){
+ return deliveryOrders.filter(o=>String(o.status).toLowerCase()==="confirmado").map(o=>({
+   id:o.id,number:"DOM-"+String(o.id).slice(0,8),table:"Domicilio",
+   items:o.items||[],total:Number(o.total||0),status:"Domicilio confirmado",
+   paid:false,createdAt:o.createdAt,created_at:o.createdAt
+ }));
+}
+
+function getSalesData() {
+  const products = new Map();
+  const details = [];
+  let paidTotal = 0;
+  let pendingTotal = 0;
+  let orderCount = 0;
+  // El reporte visible siempre se calcula para el mes calendario actual en Colombia.
+  const currentMonth = colombiaDayKey().slice(0, 7);
+  const confirmedDeliveriesThisMonth = getConfirmedDeliverySales().filter(order => {
+    const raw = order.createdAt || order.created_at;
+    return raw && colombiaDayKey(new Date(raw)).slice(0,7) === currentMonth;
+  });
+  const confirmedDeliveryTotal = confirmedDeliveriesThisMonth.reduce((sum,order)=>sum+Number(order.total||0),0);
+
+  [...orders, ...getConfirmedDeliverySales()].forEach(order => {
+    const rawDate = order.createdAt || order.created_at;
+    if (!rawDate) return;
+    const date = new Date(rawDate);
+    if (isNaN(date) || colombiaDayKey(date).slice(0, 7) !== currentMonth) return;
+    orderCount++;
+    const isPaid = Boolean(order.paid);
+    if (isPaid) paidTotal += Number(order.total || 0);
+    else pendingTotal += Number(order.total || 0);
+    const dateText = date.toLocaleString("es-CO", {timeZone:"America/Bogota"});
+
+    (order.items || []).forEach(item => {
+      const name = item.name || "Producto sin nombre";
+      const quantity = Number(item.quantity || 0);
+      const unitPrice = Number(item.price || 0);
+      const subtotal = quantity * unitPrice;
+      if (!products.has(name)) products.set(name, {product:name, quantity:0, orders:0, total:0, paid:0, pending:0});
+      const row = products.get(name);
+      row.quantity += quantity;
+      row.orders += 1;
+      row.total += subtotal;
+      if (isPaid) row.paid += subtotal; else row.pending += subtotal;
+      details.push({
+        "Fecha": dateText, "Pedido": order.number, "Mesa": order.table,
+        "Producto": name, "Cantidad": quantity, "Precio unitario": unitPrice,
+        "Subtotal": subtotal, "Estado del pedido": order.status || "Sin estado",
+        "Estado de pago": isPaid ? "Pagado" : "Pendiente",
+        "Extras": (item.extras || []).join(", "), "Notas": item.notes || ""
+      });
+    });
+  });
+
+  return {products:[...products.values()].sort((a,b)=>a.product.localeCompare(b.product,"es")), details, paidTotal, pendingTotal, orderCount, confirmedDeliveryTotal};
+}
+
+function colombiaDayKey(value = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Bogota", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(value);
+  const part = type => parts.find(x => x.type === type)?.value || "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+function getDailyRequestedProducts(dayKey = colombiaDayKey()) {
+  const products = new Map();
+  [...orders, ...getConfirmedDeliverySales()].forEach(order => {
+    const created = order.createdAt || order.created_at;
+    if (!created) return;
+    const date = new Date(created);
+    if (isNaN(date) || colombiaDayKey(date) !== dayKey) return;
+    const paid = Boolean(order.paid);
+    (order.items || []).forEach(item => {
+      const name = item.name || "Producto sin nombre";
+      const quantity = Number(item.quantity || 0);
+      const subtotal = quantity * Number(item.price || 0);
+      if (!products.has(name)) products.set(name, {product:name, quantity:0, orders:0, total:0, paid:0, pending:0});
+      const row = products.get(name);
+      row.quantity += quantity;
+      row.orders += 1;
+      row.total += subtotal;
+      if (paid) row.paid += subtotal; else row.pending += subtotal;
+    });
+  });
+  return [...products.values()].sort((a,b)=>a.product.localeCompare(b.product,"es"));
+}
+
+function renderSalesReport() {
+  const data = getSalesData();
+  const dailyProducts = getDailyRequestedProducts();
+  const quantity = dailyProducts.reduce((sum,p)=>sum+p.quantity,0);
+  $("sales-summary").innerHTML = `
+    <div class="panel"><span class="muted">Pedidos registrados</span><h2>${data.orderCount}</h2></div>
+    <div class="panel"><span class="muted">Unidades solicitadas</span><h2>${quantity}</h2></div>
+    <div class="panel"><span class="muted">Domicilios confirmados</span><h2>${money(data.confirmedDeliveryTotal||0)}</h2></div>
+    <div class="panel"><span class="muted">Valor de pedidos pagados</span><h2>${money(data.paidTotal)}</h2></div>
+    <div class="panel"><span class="muted">Valor pendiente de pago</span><h2>${money(data.pendingTotal)}</h2></div>`;
+
+  $("sales-products").innerHTML = dailyProducts.length ? `
+    <h3>Productos solicitados · Hoy (${new Date().toLocaleDateString("es-CO", {timeZone:"America/Bogota"})})</h3>
+    <p class="muted">Este listado se reinicia automáticamente cada día a las 12:00 a. m. (hora de Colombia). Los pedidos anteriores permanecen guardados en el historial y en los reportes mensuales.</p>
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left">
+      <thead><tr><th style="padding:9px">Producto</th><th style="padding:9px">Cantidad</th><th style="padding:9px">Total</th><th style="padding:9px">Pagado</th><th style="padding:9px">Pendiente</th></tr></thead>
+      <tbody>${dailyProducts.map(p=>`<tr><td style="padding:9px;border-top:1px solid var(--line)">${p.product}</td><td style="padding:9px;border-top:1px solid var(--line)">${p.quantity}</td><td style="padding:9px;border-top:1px solid var(--line)">${money(p.total)}</td><td style="padding:9px;border-top:1px solid var(--line)">${money(p.paid)}</td><td style="padding:9px;border-top:1px solid var(--line)">${money(p.pending)}</td></tr>`).join("")}</tbody>
+    </table></div>` : `<h3>Productos solicitados · Hoy (${new Date().toLocaleDateString("es-CO", {timeZone:"America/Bogota"})})</h3><p class="muted">Todavía no hay productos solicitados hoy. El listado se reinicia cada día a las 12:00 a. m. (hora de Colombia); los registros anteriores se conservan en el historial mensual.</p>`;
+}
+
+function monthKey(date) {
+  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}`;
+}
+function monthLabel(key) {
+  const [year,month]=key.split("-").map(Number);
+  return new Date(year,month-1,1).toLocaleDateString("es-CO",{month:"long",year:"numeric"}).replace(/^./,c=>c.toUpperCase());
+}
+function buildMonthlySnapshot(key) {
+  const [year,month]=key.split("-").map(Number);
+  const from=new Date(year,month-1,1), to=new Date(year,month,1);
+  const monthlyOrders=[...orders,...getConfirmedDeliverySales()].filter(o=>{const d=new Date(o.createdAt||o.created_at||0);return !isNaN(d)&&d>=from&&d<to;});
+  const products=new Map(),details=[];let paidTotal=0,pendingTotal=0,orderCount=0;
+  monthlyOrders.forEach(order=>{
+    orderCount++;const paid=Boolean(order.paid);if(paid)paidTotal+=Number(order.total||0);else pendingTotal+=Number(order.total||0);
+    const d=new Date(order.createdAt||order.created_at);const dateText=!isNaN(d)?d.toLocaleString("es-CO"):order.time||"";
+    (order.items||[]).forEach(item=>{const name=item.name||"Producto sin nombre",quantity=Number(item.quantity||0),price=Number(item.price||0),subtotal=quantity*price;
+      if(!products.has(name))products.set(name,{product:name,quantity:0,orders:0,total:0,paid:0,pending:0});
+      const row=products.get(name);row.quantity+=quantity;row.orders++;row.total+=subtotal;if(paid)row.paid+=subtotal;else row.pending+=subtotal;
+      details.push({"Fecha":dateText,"Pedido":order.number,"Mesa":order.table,"Producto":name,"Cantidad":quantity,"Precio unitario":price,"Subtotal":subtotal,"Estado del pedido":order.status||"Sin estado","Estado de pago":paid?"Pagado":"Pendiente","Extras":(item.extras||[]).join(", "),"Notas":item.notes||""});
+    });
+  });
+  return {month_key:key,month_label:monthLabel(key),products:[...products.values()],details,paidTotal,pendingTotal,orderCount};
+}
+async function getMonthlyHistory(key) {
+  const [year,month]=key.split("-").map(Number),from=new Date(year,month-1,1).toISOString(),to=new Date(year,month,1).toISOString();
+  const {data,error}=await sb.from("product_change_history").select("*").gte("created_at",from).lt("created_at",to).order("created_at",{ascending:true});
+  if(error)throw error;
+  const format=h=>{const d=h.created_at?new Date(h.created_at):null;return {"Producto":h.product_name||"Producto","Día":d&&!isNaN(d)?d.toLocaleDateString("es-CO",{weekday:"long"}):"No disponible","Fecha":d&&!isNaN(d)?d.toLocaleDateString("es-CO"):"No disponible","Hora":d&&!isNaN(d)?d.toLocaleTimeString("es-CO"):"No disponible","Cambio realizado":h.action||"","Detalle del cambio":h.details||"","Realizado por":h.changed_by||"Administrador"};};
+  return {all:data||[],rows:(data||[]).map(format),stock:(data||[]).filter(h=>/agotado|reactivado/i.test(`${h.action||""} ${h.details||""}`)).map(format)};
+}
+function createExcelFile(snapshot,history) {
+  const summary=snapshot.products.map(p=>({"Producto":p.product,"Cantidad total solicitada":p.quantity,"Número de líneas de pedido":p.orders,"Valor total solicitado":p.total,"Valor pagado":p.paid,"Valor pendiente":p.pending}));
+  summary.push({"Producto":"TOTAL GENERAL","Cantidad total solicitada":snapshot.products.reduce((s,p)=>s+p.quantity,0),"Número de líneas de pedido":"","Valor total solicitado":snapshot.paidTotal+snapshot.pendingTotal,"Valor pagado":snapshot.paidTotal,"Valor pendiente":snapshot.pendingTotal});
+  const wb=XLSX.utils.book_new();
+  const sheets=[
+    ["Resumen por producto",summary.length?summary:[{"Información":"No hay ventas en este mes"}] ],
+    ["Detalle de pedidos",snapshot.details.length?snapshot.details:[{"Información":"No hay pedidos registrados en este mes"}] ],
+    ["Historial de productos",history.rows.length?history.rows:[{"Información":"No hay cambios de productos en este mes"}] ],
+    ["Agotados y reactivados",history.stock.length?history.stock:[{"Información":"No hay productos agotados o reactivados en este mes"}] ]
+  ];
+  sheets.forEach(([name,rows])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),name));
+  return wb;
+}
+async function exportSalesExcel() {
+  if(typeof XLSX==="undefined"){alert("No se pudo cargar Excel. Revisa tu conexión.");return;}
+  const key=monthKey(new Date());
+  try {
+    const history=await getMonthlyHistory(key);
+    const snapshot=buildMonthlySnapshot(key);
+    const dailyProducts=getDailyRequestedProducts();
+    const dailyTotal=dailyProducts.reduce((sum,p)=>sum+p.total,0);
+    const dailyPaid=dailyProducts.reduce((sum,p)=>sum+p.paid,0);
+    const dailyPending=dailyProducts.reduce((sum,p)=>sum+p.pending,0);
+    // La hoja de productos solicitados contiene solo el día actual; el detalle mensual se conserva completo.
+    const dailySnapshot={...snapshot,products:dailyProducts,paidTotal:dailyPaid,pendingTotal:dailyPending};
+    const wb=createExcelFile(dailySnapshot,history);
+    XLSX.writeFile(wb,`MenuX_Demo_${key}.xlsx`);
+  }
+  catch(e){console.error(e);alert("No se pudo generar el Excel. Revisa la conexión y los permisos de Supabase.");}
+}
+function buildDailyArchiveSnapshot(dayKey, monthlyHistory) {
+  const dayOrders=[...orders,...getConfirmedDeliverySales()].filter(o=>{const raw=o.createdAt||o.created_at;const d=raw?new Date(raw):null;return d&&!isNaN(d)&&colombiaDayKey(d)===dayKey;});
+  const products=new Map(),details=[];let paidTotal=0,pendingTotal=0,orderCount=0;
+  dayOrders.forEach(order=>{
+    orderCount++;const paid=Boolean(order.paid);if(paid)paidTotal+=Number(order.total||0);else pendingTotal+=Number(order.total||0);
+    const d=new Date(order.createdAt||order.created_at);const dateText=d.toLocaleString("es-CO",{timeZone:"America/Bogota"});
+    (order.items||[]).forEach(item=>{const name=item.name||"Producto sin nombre",quantity=Number(item.quantity||0),price=Number(item.price||0),subtotal=quantity*price;
+      if(!products.has(name))products.set(name,{product:name,quantity:0,orders:0,total:0,paid:0,pending:0});
+      const row=products.get(name);row.quantity+=quantity;row.orders++;row.total+=subtotal;if(paid)row.paid+=subtotal;else row.pending+=subtotal;
+      details.push({"Fecha":dateText,"Pedido":order.number,"Mesa":order.table,"Producto":name,"Cantidad":quantity,"Precio unitario":price,"Subtotal":subtotal,"Estado del pedido":order.status||"Sin estado","Estado de pago":paid?"Pagado":"Pendiente","Extras":(item.extras||[]).join(", "),"Notas":item.notes||""});
+    });
+  });
+  const dayHistory=(monthlyHistory.all||[]).filter(h=>h.created_at&&colombiaDayKey(new Date(h.created_at))===dayKey);
+  const format=h=>{const d=new Date(h.created_at);return {"Producto":h.product_name||"Producto","Día":d.toLocaleDateString("es-CO",{weekday:"long",timeZone:"America/Bogota"}),"Fecha":d.toLocaleDateString("es-CO",{timeZone:"America/Bogota"}),"Hora":d.toLocaleTimeString("es-CO",{timeZone:"America/Bogota"}),"Cambio realizado":h.action||"","Detalle del cambio":h.details||"","Realizado por":h.changed_by||"Administrador"};};
+  const dayLabel=new Date(dayKey+"T12:00:00-05:00").toLocaleDateString("es-CO",{weekday:"long",day:"2-digit",month:"long",year:"numeric",timeZone:"America/Bogota"});
+  return {day_key:dayKey,day_label:dayLabel,month_key:dayKey.slice(0,7),month_label:dayLabel,products:[...products.values()],details,paidTotal,pendingTotal,orderCount,history_rows:dayHistory.map(format),stock_rows:dayHistory.filter(h=>/agotado|reactivado/i.test(`${h.action||""} ${h.details||""}`)).map(format)};
+}
+async function archivePreviousMonthIfNeeded() {
+  const now=new Date();
+  const previous=new Date(now.getFullYear(),now.getMonth()-1,1),key=monthKey(previous);
+  try {
+    const {data:existing,error:readError}=await sb.from("monthly_excel_archives").select("month_key,snapshot").eq("month_key",key).maybeSingle();
+    if(readError)throw readError;
+    if(existing)return;
+    const history=await getMonthlyHistory(key),snapshot=buildMonthlySnapshot(key),lastDay=new Date(previous.getFullYear(),previous.getMonth()+1,0).getDate(),days=[];
+    for(let day=1;day<=lastDay;day++){const dayKey=`${key}-${String(day).padStart(2,"0")}`;days.push(buildDailyArchiveSnapshot(dayKey,history));}
+    const payload={...snapshot,history_rows:history.rows,stock_rows:history.stock,days,created_at:new Date().toISOString()};
+    const {error}=await sb.from("monthly_excel_archives").insert({month_key:key,month_label:monthLabel(key),snapshot:payload});
+    if(error && error.code!=="23505")throw error;
+  } catch(e){console.error("No se pudo archivar automáticamente el mes anterior:",e);}
+}
+async function loadMonthlyArchives() {
+  const target=$("monthly-archives");if(!target)return;
+  target.innerHTML='<p class="muted">Cargando archivos...</p>';
+  try {
+    await archivePreviousMonthIfNeeded();
+    const {data,error}=await sb.from("monthly_excel_archives").select("month_key,month_label,created_at,snapshot").order("month_key",{ascending:false});
+    if(error)throw error;
+    target.innerHTML=data?.length?data.map(a=>{
+      let days=Array.isArray(a.snapshot?.days)?a.snapshot.days:[];
+      if(!days.length){const [yy,mm]=a.month_key.split("-").map(Number),lastDay=new Date(yy,mm,0).getDate();days=Array.from({length:lastDay},(_,i)=>{const dayKey=`${a.month_key}-${String(i+1).padStart(2,"0")}`;return {day_key:dayKey,day_label:new Date(dayKey+"T12:00:00-05:00").toLocaleDateString("es-CO",{weekday:"long",day:"2-digit",month:"long",year:"numeric",timeZone:"America/Bogota"})};});}
+      const dayButtons=days.map(d=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 10px;border-top:1px solid var(--line)"><span>📄 ${d.day_label||d.day_key}</span><button class="secondary" type="button" onclick="downloadArchivedDay('${a.month_key}','${d.day_key}')">Descargar Excel del día</button></div>`).join("");
+      return `<details style="border:1px solid var(--line);border-radius:12px;margin-top:10px;padding:12px"><summary style="cursor:pointer;font-weight:700">📅 ${a.month_label||monthLabel(a.month_key)}</summary><div style="margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b>📌 Excel completo del mes</b><button class="primary" type="button" onclick="downloadArchivedMonth('${a.month_key}')">Descargar Excel mensual</button></div></div><div style="margin-top:12px"><b>Excel por día</b>${dayButtons||'<p class="muted">Este archivo mensual todavía no contiene los Excel diarios.</p>'}</div></details>`;
+    }).join(""):'<p class="muted">Todavía no hay meses archivados. El primer archivo aparecerá el día 1 del próximo mes, cuando se abra el panel de ventas.</p>';
+  } catch(e){console.error(e);target.innerHTML='<p class="muted">No se pudieron cargar los meses anteriores. Verifica que hayas ejecutado el SQL de archivos mensuales.</p>';}
+}
+async function toggleMonthlyArchives(){const box=$("monthly-archives");if(!box)return;box.classList.toggle("hidden");if(!box.classList.contains("hidden"))await loadMonthlyArchives();}
+async function downloadArchivedMonth(key){
+  if(typeof XLSX==="undefined"){alert("No se pudo cargar Excel.");return;}
+  try {const {data,error}=await sb.from("monthly_excel_archives").select("snapshot").eq("month_key",key).single();if(error)throw error;const s=data.snapshot;const wb=createExcelFile({products:s.products||[],details:s.details||[],paidTotal:s.paidTotal||0,pendingTotal:s.pendingTotal||0,orderCount:s.orderCount||0},{rows:s.history_rows||[],stock:s.stock_rows||[]});XLSX.writeFile(wb,`MenuX_Demo_${key}.xlsx`);}
+  catch(e){console.error(e);alert("No se pudo descargar el archivo de ese mes.");}
+}
+async function downloadArchivedDay(month,key){
+  if(typeof XLSX==="undefined"){alert("No se pudo cargar Excel.");return;}
+  try {
+    const {data,error}=await sb.from("monthly_excel_archives").select("snapshot").eq("month_key",month).single();if(error)throw error;
+    const days=data.snapshot?.days||[];let day=days.find(d=>d.day_key===key);
+    if(!day){const history=await getMonthlyHistory(month);day=buildDailyArchiveSnapshot(key,history);}
+    const wb=createExcelFile({products:day.products||[],details:day.details||[],paidTotal:day.paidTotal||0,pendingTotal:day.pendingTotal||0,orderCount:day.orderCount||0},{rows:day.history_rows||[],stock:day.stock_rows||[]});
+    XLSX.writeFile(wb,`MenuX_Demo_${key}.xlsx`);
+  } catch(e){console.error(e);alert("No se pudo descargar el Excel de ese día.");}
+}
+
+
+function renderKitchen() {
+const pendingBills = billRequests.filter(r => String(r.status).toLowerCase()==="pendiente");
+$("bill-alerts").innerHTML = pendingBills.length
+? pendingBills.map(r => `
+<div class="alert">
+<span>🧾 Cuenta solicitada · <b>Mesa #${r.table}</b> · ${r.time}<br>Método de pago: <b>${r.payment}</b></span>
+<button class="success" onclick="markBillAttended(${r.id})">Atendida</button>
+</div>`).join("")
+: '<p class="muted">No hay solicitudes de cuenta pendientes.</p>';
+
+const pendingAlerts = alerts.filter(a => String(a.status).toLowerCase()==="pendiente");
+$("alerts").innerHTML = pendingAlerts.length
+? pendingAlerts.map(a => `
+<div class="alert">
+<span>🔔 ${a.message} · <b>Mesa #${a.table}</b> · ${a.time}</span>
+<button class="secondary" onclick="markAlertAttended(${a.id})">Atendida</button>
+</div>`).join("")
+: '<p class="muted">No hay llamados pendientes.</p>';
+
+const activeOrders = orders.map(order => order).filter(order => !order.paid);
+$("orders").innerHTML = activeOrders.length
+? activeOrders.map(o => `
+<article class="order">
+<div class="order-top"><div><b>Pedido #${o.number}</b><div class="muted">Mesa #${o.table} · ${o.time}</div></div><span class="tag">${o.status}</span></div>
+<ul>
+${o.items.map(x => `
+<li><b>${x.quantity} × ${x.name}</b>
+${x.extras && x.extras.length ? `<div class="muted">${x.extras.join(", ")}</div>` : ""}
+${x.notes ? `<div class="muted">Nota: ${x.notes}</div>` : ""}</li>`).join("")}
+</ul>
+<hr style="border:0;border-top:1px solid var(--line)">
+<p><b>Total: ${money(o.total)}</b></p>
+<button class="success" onclick="updateOrderStatus(${o.id}, 'Entregado')">Marcar como entregado</button>
+</article>`).join("")
+: '<div class="panel muted" style="grid-column:1/-1;text-align:center">No hay pedidos pendientes en este momento.</div>';
+}
+
+function renderAccounts() {
+
+const container = $("table-accounts");
+
+if (!container) return;
+
+let html = "";
+
+for (let table=1; table<=15; table++) {
+
+const tableOrders = orders.filter(
+
+o => o.table===table && !o.paid
+
+);
+
+const accountTotal = tableOrders.reduce(
+
+(sum,o) => sum+o.total,0
+
+);
+
+const items = tableOrders.flatMap(o => o.items);
+
+html += `
+
+<article class="account-card">
+
+<div class="order-top">
+
+<div>
+
+<h3>🪑 Mesa #${table}</h3>
+
+<span class="muted">${tableOrders.length} pedido(s) pendiente(s)</span>
+
+</div>
+
+<span class="tag">${accountTotal > 0 ? "Pendiente" : "Sin deuda"}</span>
+
+</div>
+
+${
+
+items.length
+
+? `
+
+<ul>
+
+${items.map(item => `
+
+<li>
+
+<b>${item.quantity} × ${item.name}</b>
+
+<div class="muted">
+
+${money(item.price)} por unidad
+
+</div>
+
+<div>${money(item.price*item.quantity)}</div>
+
+</li>
+
+`).join("")}
+
+</ul>
+
+`
+
+: '<p class="muted">Esta mesa no tiene cuentas pendientes.</p>'
+
+}
+
+<div class="account-total">
+
+Total pendiente: ${money(accountTotal)}
+
+</div>
+
+${
+
+accountTotal > 0
+
+? `<button class="success" style="width:100%" onclick="markTablePaid(${table})">
+
+✓ Pagado
+
+</button>`
+
+: '<div class="account-paid">✓ Cuenta al día</div>'
+
+}
+
+</article>
+
+`;
+
+}
+
+container.innerHTML = html;
+
+}
+
+async function markTablePaid(table) {
+const pendingOrders = orders.filter(o => o.table===table && !o.paid);
+if (!pendingOrders.length) {
+    alert("Esta mesa no tiene pagos pendientes.");
+    return;
+}
+const amount = pendingOrders.reduce((sum,o) => sum+o.total,0);
+const confirmPayment = confirm("¿Confirmas que la Mesa #" + table + " realizó el pago de " + money(amount) + "?");
+if (!confirmPayment) return;
+const ids = pendingOrders.map(o => o.id);
+const {error} = await sb.from("orders").update({paid:true}).in("id", ids);
+if (error) {
+    console.error("Error registrando pago:", error);
+    alert("No se pudo registrar el pago. Verifica tu conexión y los permisos de Supabase.");
+    return;
+}
+const pendingBillIds = billRequests.filter(r => r.table===table && String(r.status).toLowerCase()==="pendiente").map(r => r.id);
+if (pendingBillIds.length) {
+    const billUpdate = await sb.from("bill_requests").update({status:"atendida"}).in("id", pendingBillIds);
+    if (billUpdate.error) console.error("No se pudieron cerrar algunas solicitudes de cuenta:", billUpdate.error);
+}
+await refreshKitchenData();
+alert("¡Pago registrado! La cuenta de la Mesa #" + table + " ha sido saldada.");
+}
+
+init();
+
+</script>
+
+</body>
+
+</html>
