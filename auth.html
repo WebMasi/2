@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102f52">
+  <meta name="description" content="Accede o crea tu cuenta en MenúX.">
+  <title>MenúX | Acceso</title>
+  <style>
+    :root {
+      --ink:#172b46; --muted:#65758b; --paper:#f4f8fd; --white:#fff;
+      --blue:#1769aa; --blue2:#2588d8; --navy:#102f52; --sky:#dceeff;
+      --ice:#eef6ff; --line:#d9e6f3; --shadow:0 22px 60px rgba(20,65,112,.13);
+    }
+    * { box-sizing:border-box; }
+    body {
+      min-height:100vh; margin:0; padding:28px 18px; display:grid; place-items:center;
+      color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:radial-gradient(ellipse at 12% 12%,rgba(117,190,244,.24),transparent 32%),
+                 radial-gradient(ellipse at 90% 90%,rgba(37,136,216,.13),transparent 34%),var(--paper);
+    }
+    a { color:inherit; text-decoration:none; }
+    .page { width:min(100%,980px); display:grid; grid-template-columns:1fr 1fr; overflow:hidden;
+      min-height:620px; background:var(--white); border:1px solid var(--line); border-radius:26px; box-shadow:var(--shadow); }
+    .intro { position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;
+      padding:42px; color:#fff; background:radial-gradient(ellipse at 86% 18%,rgba(117,190,244,.35),transparent 32%),
+      linear-gradient(145deg,#102f52 0%,#145b98 55%,#2588d8 100%); }
+    .intro:before { content:""; position:absolute; width:380px; height:380px; right:-170px; top:-130px;
+      border:1px solid rgba(255,255,255,.22); border-radius:50%; box-shadow:0 0 0 35px rgba(255,255,255,.045),0 0 0 75px rgba(255,255,255,.03); }
+    .intro:after { content:""; position:absolute; width:190px; height:190px; left:-100px; bottom:-100px;
+      border-radius:50%; background:rgba(177,220,255,.15); }
+    .brand,.intro-copy,.intro-foot { position:relative; z-index:1; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:25px; font-weight:950; letter-spacing:-.045em; }
+    .brand img { width:68px; height:54px; object-fit:contain; }
+    .intro-copy { max-width:390px; margin:45px 0; }
+    .eyebrow { color:#cde8ff; font-size:10px; font-weight:900; letter-spacing:.2em; text-transform:uppercase; }
+    .intro h1 { margin:15px 0; font-size:clamp(34px,4vw,49px); line-height:1.06; letter-spacing:-.055em; }
+    .intro h1 em { color:#b9e0ff; font-style:normal; }
+    .intro-copy p { max-width:350px; color:#e0efff; font-size:14px; line-height:1.8; }
+    .intro-foot { color:#d4eaff; font-size:11px; }
+    .content { display:flex; align-items:center; justify-content:center; padding:48px clamp(25px,5vw,58px); }
+    .auth { width:100%; max-width:370px; }
+    .mobile-brand { display:none; }
+    .tabs { display:grid; grid-template-columns:1fr 1fr; gap:5px; padding:5px; margin-bottom:29px;
+      background:var(--ice); border:1px solid var(--line); border-radius:13px; }
+    .tab { border:0; border-radius:9px; padding:11px 8px; background:transparent; color:#61758c;
+      font:inherit; font-size:13px; font-weight:850; cursor:pointer; transition:.2s; }
+    .tab.active { color:var(--navy); background:#fff; box-shadow:0 3px 12px rgba(20,65,112,.09); }
+    h2 { margin:0 0 7px; color:var(--navy); font-size:29px; letter-spacing:-.045em; }
+    .sub { margin:0 0 25px; color:var(--muted); font-size:13px; }
+    .field { margin-bottom:16px; }
+    label { display:block; margin-bottom:7px; color:#304a65; font-size:12px; font-weight:800; }
+    input { width:100%; height:48px; padding:0 14px; border:1px solid var(--line); border-radius:11px;
+      outline:none; background:#fbfdff; color:var(--ink); font:inherit; font-size:13px; transition:.2s; }
+    input:focus { border-color:var(--blue2); box-shadow:0 0 0 3px rgba(37,136,216,.12); background:#fff; }
+    .password-note { margin:6px 0 0; color:#8291a3; font-size:10px; }
+    .row-between { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:3px 0 20px; }
+    .remember { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:11px; }
+    .remember input { width:14px; height:14px; accent-color:var(--blue); }
+    .text-button { padding:0; border:0; background:none; color:var(--blue); font:inherit; font-size:11px; font-weight:850; cursor:pointer; }
+    .primary { width:100%; min-height:49px; border:0; border-radius:11px; color:#fff;
+      background:linear-gradient(110deg,var(--navy),var(--blue),var(--blue2)); box-shadow:0 9px 20px rgba(23,105,170,.2);
+      font:inherit; font-size:13px; font-weight:900; cursor:pointer; transition:.2s; }
+    .primary:hover { transform:translateY(-2px); box-shadow:0 13px 25px rgba(23,105,170,.25); }
+    .primary:disabled { opacity:.65; cursor:wait; transform:none; }
+    .message { display:none; margin:15px 0 0; padding:11px 12px; border-radius:10px; font-size:12px; line-height:1.5; }
+    .message.show { display:block; }
+    .message.error { color:#9b2635; background:#fff0f1; border:1px solid #ffd5da; }
+    .message.success { color:#17603e; background:#edfff5; border:1px solid #c9f1da; }
+    .legal { margin:22px 0 0; color:#8a98a9; text-align:center; font-size:10px; line-height:1.7; }
+    .legal a { color:var(--blue); font-weight:800; }
+    .plans-view { width:100%; max-width:760px; }
+    .plans-view[hidden] { display:none; }
+    .plans-head { text-align:center; margin-bottom:24px; }
+    .plans-head .eyebrow { color:var(--blue); }
+    .plans-head h2 { margin-top:9px; }
+    .plans-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .plan-card { display:flex; flex-direction:column; padding:19px 15px; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:0 8px 24px rgba(20,65,112,.06); }
+    .plan-card h3 { margin:0 0 8px; color:var(--navy); font-size:15px; }
+    .plan-price { color:var(--blue); font-size:clamp(22px,3vw,29px); font-weight:950; letter-spacing:-.05em; white-space:nowrap; }
+    .plan-period { color:var(--muted); font-size:11px; margin:1px 0 15px; }
+    .plan-card p { flex:1; color:#718196; font-size:11px; line-height:1.55; margin:0 0 16px; }
+    .plan-card .primary { min-height:42px; padding:8px; font-size:11px; }
+    .plan-note { margin:17px 0 0; color:#7b8b9e; text-align:center; font-size:10px; line-height:1.6; }
+    .plan-user { margin:0 0 16px; color:var(--muted); text-align:center; font-size:12px; }
+    @media(max-width:560px) { .plans-grid { grid-template-columns:1fr; } .plan-card { padding:17px; } .plan-card p { margin-bottom:12px; } }
+    .back { display:inline-block; margin-top:18px; color:#6d8197; font-size:11px; font-weight:750; }
+    .back:hover { color:var(--blue); }
+    @media(max-width:760px) {
+      body { padding:14px; }
+      .page { width:min(100%,480px); min-height:0; grid-template-columns:1fr; border-radius:21px; }
+      .intro { display:none; }
+      .content { padding:30px 25px 28px; }
+      .mobile-brand { display:flex; justify-content:center; align-items:center; gap:8px; margin-bottom:26px; color:var(--navy); font-size:22px; font-weight:950; }
+      .mobile-brand img { width:55px; height:44px; object-fit:contain; }
+      h2 { font-size:27px; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <aside class="intro">
+      <a class="brand" href="index.html"><img src="MenuX_logo.png" alt="Logo de MenúX"><span>MenúX</span></a>
+      <div class="intro-copy">
+        <div class="eyebrow">Tu negocio, conectado</div>
+        <h1>Gestiona tu negocio.<br><em>Todo desde un lugar.</em></h1>
+        <p>Ingresa a tu espacio MenúX para continuar organizando pedidos, reservas y la atención de tu negocio.</p>
+      </div>
+      <div class="intro-foot">© 2026 MenúX · Una experiencia digital con más sabor</div>
+    </aside>
+
+    <section class="content" aria-label="Acceso a MenúX">
+      <div class="auth" id="authView">
+        <a class="mobile-brand" href="index.html"><img src="MenuX_logo.png" alt=""><span>MenúX</span></a>
+        <div class="tabs" role="tablist" aria-label="Tipo de acceso">
+          <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">Iniciar sesión</button>
+          <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false">Crear cuenta</button>
+        </div>
+
+        <form id="loginForm">
+          <h2>¡Qué bueno verte!</h2>
+          <p class="sub">Ingresa tus datos para continuar.</p>
+          <div class="field"><label for="loginEmail">Correo electrónico</label><input id="loginEmail" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required></div>
+          <div class="field"><label for="loginPassword">Contraseña</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña" required></div>
+          <div class="row-between">
+            <label class="remember"><input id="rememberMe" type="checkbox" checked> Mantener mi sesión</label>
+            <button class="text-button" id="forgotPassword" type="button">¿Olvidaste tu contraseña?</button>
+          </div>
+          <button class="primary" type="submit">Iniciar sesión</button>
+        </form>
+
+        <form id="registerForm" hidden>
+          <h2>Crea tu cuenta</h2>
+          <p class="sub">Regístrate para comenzar a utilizar MenúX.</p>
+          <div class="field"><label for="registerName">Nombre completo</label><input id="registerName" type="text" autocomplete="name" placeholder="Tu nombre" minlength="2" required></div>
+          <div class="field"><label for="registerEmail">Correo electrónico</label><input id="registerEmail" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required></div>
+          <div class="field"><label for="registerPassword">Contraseña</label><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" minlength="6" required><p class="password-note">Utiliza al menos 6 caracteres.</p></div>
+          <div class="field"><label for="confirmPassword">Confirmar contraseña</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Escribe de nuevo tu contraseña" minlength="6" required></div>
+          <button class="primary" type="submit">Crear mi cuenta</button>
+        </form>
+
+        <div id="feedback" class="message" role="status" aria-live="polite"></div>
+        <p class="legal">Al continuar, aceptas los <a href="index.html">términos y condiciones</a> y el aviso de privacidad de MenúX.</p>
+        <a class="back" href="index.html">← Volver al inicio</a>
+      </div>
+      <div class="plans-view" id="plansView" hidden>
+        <a class="mobile-brand" href="index.html"><img src="MenuX_logo.png" alt=""><span>MenúX</span></a>
+        <div class="plans-head">
+          <div class="eyebrow">Membresías MenúX</div>
+          <h2>Elige tu plan</h2>
+          <p class="sub">Selecciona la membresía para continuar.</p>
+        </div>
+        <p class="plan-user" id="planUser"></p>
+        <div class="plans-grid">
+          <article class="plan-card">
+            <h3>Plan semanal</h3>
+            <div class="plan-price">$5.000</div>
+            <div class="plan-period">COP / semana</div>
+            <p>Acceso a MenúX durante una semana.</p>
+            <button class="primary choose-plan" type="button" data-plan="weekly">Elegir semanal</button>
+          </article>
+          <article class="plan-card">
+            <h3>Plan mensual</h3>
+            <div class="plan-price">$15.000</div>
+            <div class="plan-period">COP / mes</div>
+            <p>Acceso a MenúX durante un mes.</p>
+            <button class="primary choose-plan" type="button" data-plan="monthly">Elegir mensual</button>
+          </article>
+          <article class="plan-card">
+            <h3>Plan anual</h3>
+            <div class="plan-price">$120.000</div>
+            <div class="plan-period">COP / año</div>
+            <p>Acceso a MenúX durante un año.</p>
+            <button class="primary choose-plan" type="button" data-plan="yearly">Elegir anual</button>
+          </article>
+        </div>
+        <div id="planFeedback" class="message" role="status" aria-live="polite"></div>
+        <p class="plan-note">La selección registra tu plan en tu cuenta. No realiza cobros ni activa pagos automáticamente.</p>
+        <a class="back" href="#" id="signOutLink">← Cerrar sesión</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Firebase Authentication y Firestore. -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth, setPersistence, browserLocalPersistence, browserSessionPersistence,
+      createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      updateProfile, sendPasswordResetEmail, signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    // Configuración de la aplicación web MenúX en Firebase.
+    const firebaseConfig = {
+      apiKey: "AIzaSyBWmLuxEnrVDIVhWx_D9JCgh0O06_vMxDc",
+      authDomain: "menux-b9670.firebaseapp.com",
+      projectId: "menux-b9670",
+      storageBucket: "menux-b9670.firebasestorage.app",
+      messagingSenderId: "867703160532",
+      appId: "1:867703160532:web:2927498e1ebebeaa4e0541",
+      measurementId: "G-37SJXXH263"
+    };
+
+    // Una cuenta con un plan elegido entra directamente a personalización.
+    const REDIRECT_AFTER_LOGIN = "8267.html";
+
+    const authView = document.getElementById("authView");
+    const plansView = document.getElementById("plansView");
+    const planUser = document.getElementById("planUser");
+    const planFeedback = document.getElementById("planFeedback");
+    const signOutLink = document.getElementById("signOutLink");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const loginTab = document.getElementById("loginTab");
+    const registerTab = document.getElementById("registerTab");
+    const feedback = document.getElementById("feedback");
+    const forgotPassword = document.getElementById("forgotPassword");
+
+    function showMessage(message, type = "error") {
+      feedback.textContent = message;
+      feedback.className = `message show ${type}`;
+    }
+    function clearMessage() { feedback.textContent = ""; feedback.className = "message"; }
+    function setLoading(form, loading, label) {
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = loading;
+      button.textContent = loading ? "Procesando…" : label;
+    }
+    function switchTab(mode) {
+      const registering = mode === "register";
+      loginForm.hidden = registering;
+      registerForm.hidden = !registering;
+      loginTab.classList.toggle("active", !registering);
+      registerTab.classList.toggle("active", registering);
+      loginTab.setAttribute("aria-selected", String(!registering));
+      registerTab.setAttribute("aria-selected", String(registering));
+      clearMessage();
+    }
+    loginTab.addEventListener("click", () => switchTab("login"));
+    registerTab.addEventListener("click", () => switchTab("register"));
+
+    const isConfigured = firebaseConfig.apiKey !== "TU_API_KEY" && firebaseConfig.projectId !== "TU_PROYECTO";
+    let auth = null;
+    let db = null;
+    if (isConfigured) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+      }
+      catch (error) { console.error("No se pudo iniciar Firebase:", error); showMessage("No se pudo iniciar Firebase. Revisa la configuración."); }
+    } else {
+      showMessage("Falta conectar Firebase: agrega la configuración de tu proyecto en este archivo.");
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault(); clearMessage();
+      if (!auth) return showMessage("Primero debes completar la configuración de Firebase.");
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const remember = document.getElementById("rememberMe").checked;
+      setLoading(loginForm, true, "Iniciar sesión");
+      try {
+        await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
+        const credential = await signInWithEmailAndPassword(auth, email, password);
+        await routeAuthenticatedUser(credential.user);
+      } catch (error) { showMessage(friendlyError(error.code)); }
+      finally { setLoading(loginForm, false, "Iniciar sesión"); }
+    });
+
+    registerForm.addEventListener("submit", async (event) => {
+      event.preventDefault(); clearMessage();
+      if (!auth) return showMessage("Primero debes completar la configuración de Firebase.");
+      const name = document.getElementById("registerName").value.trim();
+      const email = document.getElementById("registerEmail").value.trim();
+      const password = document.getElementById("registerPassword").value;
+      const confirmation = document.getElementById("confirmPassword").value;
+      if (password !== confirmation) return showMessage("Las contraseñas no coinciden.");
+      setLoading(registerForm, true, "Crear mi cuenta");
+      try {
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(credential.user, { displayName: name });
+        // En el registro se solicita elegir el plan; no se realiza ningún cobro.
+        showPlans(credential.user);
+      } catch (error) { showMessage(friendlyError(error.code)); }
+      finally { setLoading(registerForm, false, "Crear mi cuenta"); }
+    });
+
+    forgotPassword.addEventListener("click", async () => {
+      clearMessage();
+      if (!auth) return showMessage("Primero debes completar la configuración de Firebase.");
+      const email = document.getElementById("loginEmail").value.trim();
+      if (!email) return showMessage("Escribe tu correo en el campo de correo electrónico y vuelve a intentarlo.");
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showMessage("Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.", "success");
+      } catch (error) { showMessage(friendlyError(error.code)); }
+    });
+
+    function showPlans(user) {
+      if (!user) return;
+      authView.hidden = true;
+      plansView.hidden = false;
+      planUser.textContent = user.displayName ? `Hola, ${user.displayName}. Elige tu membresía.` : `Cuenta: ${user.email}. Elige tu membresía.`;
+      planFeedback.textContent = "";
+      planFeedback.className = "message";
+    }
+
+    // Esta comprobación se ejecuta únicamente después de pulsar "Iniciar sesión".
+    // La página nunca redirige automáticamente al cargarse ni por restaurar una sesión.
+    async function routeAuthenticatedUser(user) {
+      if (!user || !db) return;
+      try {
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+        const userData = userSnap.exists() ? userSnap.data() : {};
+        const membership = userData.membership;
+
+        // Si ya eligió un plan, entra directamente. Si no, se muestra la selección.
+        if (membership && ["weekly", "monthly", "yearly"].includes(membership.id)) {
+          window.location.replace(REDIRECT_AFTER_LOGIN);
+          return;
+        }
+        showPlans(user);
+      } catch (error) {
+        console.error("No se pudo comprobar la membresía en Firestore:", error);
+        authView.hidden = false;
+        plansView.hidden = true;
+        showMessage("No se pudo comprobar tu plan en Firebase. Revisa la conexión y las reglas de Firestore e inténtalo de nuevo.");
+      }
+    }
+
+    document.querySelectorAll(".choose-plan").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const user = auth?.currentUser;
+        if (!user || !db) {
+          planFeedback.textContent = "No se pudo conectar con Firebase. Vuelve a iniciar sesión.";
+          planFeedback.className = "message show error";
+          return;
+        }
+        const plans = {
+          weekly: { name: "Semanal", price: 5000, currency: "COP", duration: "1 semana" },
+          monthly: { name: "Mensual", price: 15000, currency: "COP", duration: "1 mes" },
+          yearly: { name: "Anual", price: 120000, currency: "COP", duration: "1 año" }
+        };
+        const plan = plans[button.dataset.plan];
+        if (!plan) return;
+        document.querySelectorAll(".choose-plan").forEach((item) => { item.disabled = true; });
+        button.textContent = "Guardando…";
+        planFeedback.textContent = "";
+        planFeedback.className = "message";
+        try {
+          const userRef = doc(db, "users", user.uid);
+          const existingSnap = await getDoc(userRef);
+          const existingMembership = existingSnap.exists() ? existingSnap.data().membership : null;
+
+          // La membresía se elige una sola vez; no se sobrescribe desde esta pantalla.
+          if (existingMembership && ["weekly", "monthly", "yearly"].includes(existingMembership.id)) {
+            window.location.replace(REDIRECT_AFTER_LOGIN);
+            return;
+          }
+
+          await setDoc(userRef, {
+            uid: user.uid,
+            email: user.email,
+            displayName: user.displayName || "",
+            membership: {
+              id: button.dataset.plan,
+              ...plan,
+              status: "selected",
+              paymentStatus: "not_integrated",
+              selectedAt: serverTimestamp()
+            }
+          }, { merge: true });
+          planFeedback.textContent = "¡Tu membresía quedó guardada! Continuando…";
+          planFeedback.className = "message show success";
+          window.location.assign(REDIRECT_AFTER_LOGIN);
+        } catch (error) {
+          console.error("Error al guardar la membresía:", error);
+          planFeedback.textContent = "No se pudo guardar tu membresía. En Firebase, crea la base de datos Firestore y configura las reglas indicadas en las instrucciones.";
+          planFeedback.className = "message show error";
+          document.querySelectorAll(".choose-plan").forEach((item) => { item.disabled = false; item.textContent = `Elegir ${item.dataset.plan === "weekly" ? "semanal" : item.dataset.plan === "monthly" ? "mensual" : "anual"}`; });
+        }
+      });
+    });
+
+    signOutLink.addEventListener("click", async (event) => {
+      event.preventDefault();
+      if (auth) await signOut(auth);
+      plansView.hidden = true;
+      authView.hidden = false;
+      switchTab("login");
+    });
+
+    // No usar onAuthStateChanged para navegar: abrir o recargar auth.html
+    // debe mantener visible el formulario. El plan se comprueba al iniciar sesión.
+
+    function friendlyError(code) {
+      const errors = {
+        "auth/email-already-in-use": "Ese correo ya tiene una cuenta. Intenta iniciar sesión.",
+        "auth/invalid-email": "El formato del correo no es válido.",
+        "auth/weak-password": "La contraseña es demasiado débil. Usa al menos 6 caracteres.",
+        "auth/invalid-credential": "Correo o contraseña incorrectos.",
+        "auth/user-not-found": "No encontramos una cuenta con ese correo.",
+        "auth/wrong-password": "La contraseña es incorrecta.",
+        "auth/too-many-requests": "Hubo demasiados intentos. Espera un momento y vuelve a intentarlo.",
+        "auth/network-request-failed": "No se pudo conectar. Revisa tu conexión a internet."
+      };
+      return errors[code] || "Ocurrió un error. Verifica tus datos e inténtalo de nuevo.";
+    }
+  </script>
+</body>
+</html>
